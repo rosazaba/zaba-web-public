@@ -174,10 +174,12 @@
   /* Encuentra tus fotos: fichas por playa y buscador por texto (playa, pueblo, fecha) sobre las tarjetas de sesión */
   var buscador = document.querySelector("[data-buscador]");
   if (buscador) {
-    var campo = buscador.querySelector("[data-buscar]");
+    var campo = buscador.querySelector("[data-buscar]") || document.createElement("input");   // sin galerías públicas no hay buscador
     var fichas = buscador.querySelectorAll("[data-playa]");
     var playaActiva = "";
-    var normal = function (t) { return (t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); };
+    // sin acentos ni mayúsculas, y 2/12, 02.12 o 02-12 valen igual para las fechas
+    var normal = function (t) { return (t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[\/.\-]+/g, " ").replace(/\s+/g, " "); };
+    var esperaCodigo = null;
     function filtrar() {
       var q = normal(campo.value.trim()), alguna = false;
       buscador.querySelectorAll("[data-tarjeta]").forEach(function (t) {
@@ -185,8 +187,19 @@
         t.hidden = !ok; if (ok) alguna = true;
       });
       buscador.querySelector("[data-nada]").hidden = alguna;
+      // si no coincide ninguna galería, puede ser un código: si lo es, abre su galería
+      clearTimeout(esperaCodigo);
+      var texto = campo.value.trim();
+      if (!alguna && texto.replace(/[\s-]/g, "").length >= 6 && window.zabaAbrirCodigo) {
+        esperaCodigo = setTimeout(function () { window.zabaAbrirCodigo(texto); }, 450);
+      }
     }
     campo.addEventListener("input", filtrar);
+    var formBuscar = buscador.querySelector("[data-buscar-form]");
+    if (formBuscar) formBuscar.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (window.zabaAbrirCodigo && campo.value.trim()) window.zabaAbrirCodigo(campo.value.trim());
+    });
     fichas.forEach(function (f) {
       f.addEventListener("click", function () {
         playaActiva = f.dataset.playa;
@@ -254,6 +267,151 @@
       });
       window.open("https://wa.me/" + pedido.dataset.whatsapp + "?text=" + encodeURIComponent(lineas.join("\n")), "_blank", "noopener");
     });
+  }
+
+  /* Encuentra tus fotos (página de sesión): el cliente toca las fotos que quiere, el pack se elige solo
+     (el más pequeño en el que caben; si caben todas, la galería completa) y lo pide por WhatsApp */
+  var montarSesion = function (sesion) {
+    var botones = Array.prototype.slice.call(sesion.querySelectorAll("[data-elegir]"));
+    var tamanos = JSON.parse(sesion.dataset.packs || "[1]");
+    var packsEl = sesion.querySelectorAll("[data-pack]");
+    var estado = sesion.querySelector("[data-estado]"), pedir = sesion.querySelector("[data-pedir]");
+    var btnTodas = sesion.querySelector("[data-todas]"), btnNinguna = sesion.querySelector("[data-ninguna]");
+    var total = botones.length;
+    var elegirPack = function (n) {
+      if (!n) return -1;
+      var mejor = -1;
+      tamanos.forEach(function (t, i) {
+        if (t > 0 && t >= n && t < total && (mejor < 0 || t < tamanos[mejor])) mejor = i;
+      });
+      if (mejor < 0) mejor = tamanos.indexOf(0);
+      if (mejor < 0) tamanos.forEach(function (t, i) { if (mejor < 0 || t > tamanos[mejor]) mejor = i; });
+      return mejor;
+    };
+    var actualizar = function () {
+      var codigos = botones.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; })
+                           .map(function (b) { return b.dataset.elegir; });
+      var n = codigos.length, i = elegirPack(n);
+      packsEl.forEach(function (p, k) { p.classList.toggle("activo", k === i); });
+      btnNinguna.disabled = n === 0; btnTodas.disabled = n === total;
+      sesion.classList.toggle("con-pedido", n > 0);
+      if (!n) {
+        estado.textContent = estado.dataset.vacio;
+        if (pedir) pedir.setAttribute("aria-disabled", "true");
+        return;
+      }
+      var pk = packsEl[i], galeria = tamanos[i] === 0;
+      // con la galería completa no se dice cuántas fotos son (nunca se muestra el total)
+      var linea = (galeria ? "" : n + " " + estado.dataset.elegidas + " · ") + pk.dataset.nombre + " · " + pk.dataset.precio;
+      var caben = galeria ? 0 : tamanos[i] - n;
+      if (caben > 0) linea += " — " + sesion.dataset.quedan.replace("{n}", caben);
+      estado.textContent = linea;
+      if (pedir) {
+        var precio = pk.dataset.precio;
+        var texto = sesion.dataset.saludo.replace("{pack}", pk.dataset.nombre.toLowerCase()).replace("{precio}", precio) + "\n" +
+                    (galeria ? "" : codigos.join("\n") + "\n") + sesion.dataset.pago.replace("{precio}", precio);
+        pedir.href = "https://wa.me/" + sesion.dataset.whatsapp + "?text=" + encodeURIComponent(texto);
+        pedir.removeAttribute("aria-disabled");
+      }
+    };
+    var marcar = function (b, si) {
+      b.setAttribute("aria-pressed", si ? "true" : "false");
+      b.closest("li").classList.toggle("elegida", si);
+      var e = b.closest("li").querySelector(".foto-venta__estado");
+      if (e) e.textContent = si ? e.dataset.si : e.dataset.no;
+    };
+    botones.forEach(function (b) {
+      b.addEventListener("click", function () { marcar(b, b.getAttribute("aria-pressed") !== "true"); actualizar(); });
+    });
+    btnTodas.addEventListener("click", function () { botones.forEach(function (b) { marcar(b, true); }); actualizar(); });
+    btnNinguna.addEventListener("click", function () { botones.forEach(function (b) { marcar(b, false); }); actualizar(); });
+    if (pedir) pedir.addEventListener("click", function (e) { if (pedir.getAttribute("aria-disabled")) e.preventDefault(); });
+    actualizar();
+  };
+
+  /* Galerías con código: las fotos van cifradas en la página y se descifran en el navegador con el código */
+  var normalizar = function (c) { return String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); };
+  var deB64 = function (t) { var b = atob(t), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+  var derivar = function (codigo, sal, iter, bits) {
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey("raw", enc.encode(normalizar(codigo)), "PBKDF2", false, ["deriveBits"])
+      .then(function (k) { return crypto.subtle.deriveBits({ name: "PBKDF2", salt: sal, iterations: iter, hash: "SHA-256" }, k, bits); });
+  };
+  var aHex = function (buf) { return Array.prototype.map.call(new Uint8Array(buf), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); };
+  var guardarCodigo = function (c) { try { sessionStorage.setItem("zaba-codigo", c); } catch (e) {} };
+  var leerCodigo = function () { try { return sessionStorage.getItem("zaba-codigo") || ""; } catch (e) { return ""; } };
+  var codigoEnlace = function () { var m = /[?&#](?:codigo|code)=([^&#]+)/i.exec(location.href); return m ? decodeURIComponent(m[1]) : ""; };
+  var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+
+  // Página «Encuentra tus fotos»: el código se escribe sobre la foto de la tarjeta y lleva a su galería
+  var formsCodigo = document.querySelectorAll("[data-codigo-galerias]");
+  if (formsCodigo.length) {
+    var galeriasCodigo = JSON.parse(formsCodigo[0].getAttribute("data-codigo-galerias") || "{}");
+    var ir = function (codigo, form) {
+      if (!window.crypto || !crypto.subtle) return;
+      derivar(codigo, new TextEncoder().encode("zaba-encuentra"), 150000, 256).then(function (bits) {
+        var destino = galeriasCodigo[aHex(bits).slice(0, 24)];
+        if (destino) { guardarCodigo(codigo); location.href = destino; }
+        else if (form) { var er = form.querySelector("[data-codigo-error]"); er.textContent = form.dataset.error; er.hidden = false; }
+      });
+    };
+    window.zabaAbrirCodigo = function (codigo) { ir(codigo, null); };   // el buscador también abre una galería por su código
+    Array.prototype.forEach.call(formsCodigo, function (f) {
+      f.addEventListener("submit", function (e) { e.preventDefault(); f.querySelector("[data-codigo-error]").hidden = true; ir(f.codigo.value, f); });
+    });
+    // en móvil (sin ratón) la tarjeta se abre al tocarla
+    document.querySelectorAll("[data-tarjeta-codigo]").forEach(function (t) {
+      t.addEventListener("click", function () {
+        if (t.classList.contains("abierta")) return;
+        t.classList.add("abierta");
+        var c = t.querySelector(".codigo__campo"); if (c) c.focus();
+      });
+      t.addEventListener("focusout", function () {
+        setTimeout(function () { if (!t.contains(document.activeElement)) t.classList.remove("abierta"); }, 0);
+      });
+    });
+    var deEnlace = codigoEnlace();
+    if (deEnlace) ir(deEnlace, null);
+  }
+
+  // Página de una galería con código
+  var sesion = document.querySelector("[data-sesion]");
+  if (sesion && sesion.hasAttribute("data-cifrada")) {
+    var formG = sesion.querySelector("[data-abrir-galeria]");
+    var errorG = sesion.querySelector("[data-codigo-error]");
+    var paquete = JSON.parse(sesion.querySelector("[data-galeria]").textContent);
+    var abrir = function (codigo, silencioso) {
+      if (!window.crypto || !crypto.subtle) return;
+      derivar(codigo, deB64(paquete.sal), paquete.iter, 256)
+        .then(function (bits) { return crypto.subtle.importKey("raw", bits, "AES-GCM", false, ["decrypt"]); })
+        .then(function (llave) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: deB64(paquete.iv) }, llave, deB64(paquete.datos)); })
+        .then(function (plano) {
+          var d = JSON.parse(new TextDecoder().decode(plano));
+          guardarCodigo(codigo);
+          sesion.querySelector("[data-titulo]").textContent = d.nombre + " · " + d.dia_mes;
+          sesion.querySelector("[data-datos]").textContent = (d.lugar ? d.lugar + " · " : "") + d.fecha_corta;
+          sesion.dataset.saludo = sesion.dataset.saludo.replace("{playa}", d.nombre).replace("{fecha}", d.fecha_corta);
+          sesion.querySelector("[data-fotos]").innerHTML = d.fotos.map(function (f, i) {
+            return '<li class="foto-venta" data-codigo="' + esc(f.codigo) + '">' +
+              '<button type="button" class="foto-venta__elegir" data-elegir="' + esc(f.codigo) + '" aria-pressed="false" aria-label="' + esc(sesion.dataset.txtElegir + " " + f.codigo) + '">' +
+              '<img src="' + f.src + '" width="' + (+f.ancho) + '" height="' + (+f.alto) + '" decoding="async" alt="' + esc(d.nombre + " — " + f.codigo) + '">' +
+              '<span class="foto-venta__marca" aria-hidden="true">✓</span></button>' +
+              '<div class="foto-venta__pie"><span class="foto-venta__codigo">' + esc(f.codigo) + '</span>' +
+              '<span class="foto-venta__estado" data-si="' + esc(sesion.dataset.txtElegida) + '" data-no="' + esc(sesion.dataset.txtElegir) + '">' + esc(sesion.dataset.txtElegir) + '</span></div></li>';
+          }).join("");
+          formG.hidden = true;
+          sesion.classList.remove("sesion-pagina--cerrada");
+          sesion.querySelector("[data-contenido]").hidden = false;
+          sesion.querySelector("[data-barra]").hidden = false;
+          montarSesion(sesion);
+        })
+        .catch(function () { if (!silencioso) { errorG.textContent = sesion.dataset.error; errorG.hidden = false; } });
+    };
+    formG.addEventListener("submit", function (e) { e.preventDefault(); errorG.hidden = true; abrir(formG.codigo.value, false); });
+    var previo = codigoEnlace() || leerCodigo();
+    if (previo) { formG.codigo.value = previo; abrir(previo, true); }
+  } else if (sesion) {
+    montarSesion(sesion);
   }
 
   /* Icono de correo: la dirección va codificada (base64 al revés) para que no la lean los robots */
