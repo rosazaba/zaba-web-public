@@ -634,6 +634,7 @@ html:not(.js) .tienda-fotos__ver, .tienda-grupo.abierto .tienda-fotos__ver { dis
 @media (min-width: 1200px) {
   .buscador__pasos { flex-wrap: nowrap; gap: 0 22px; align-items: center; }
   .buscador__pasos li { display: flex; align-items: center; flex: none; white-space: nowrap; line-height: 1.35; }
+  .buscador__pasos li:nth-last-child(2) { white-space: pre-line; }   /* pagar: en dos líneas, por el salto de línea del texto */
   .buscador__pasos li:last-child { flex: 0 1 auto; min-width: 0; white-space: normal; }
   .buscador__pasos span { flex: none; } }
 .buscador__barra { display: grid; gap: 14px; margin-bottom: clamp(24px, 4vw, 40px); }
