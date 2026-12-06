@@ -821,3 +821,16 @@ html:not(.js) .tienda-fotos__ver, .tienda-grupo.abierto .tienda-fotos__ver { dis
 @media (max-width: 699px) { .cab-nueva__pasos .buscador__pasos { flex-direction: column; } }
 .encuentra-pie { padding: 0 0 clamp(40px, 6vw, 80px); }
 .encuentra-pie .encuentra-avisos { margin-top: clamp(32px, 5vw, 56px); }
+
+/* Apúntate (/sign-up/): formulario del QR del cartel */
+.apuntate { padding: 0 0 clamp(48px, 8vw, 96px); }
+.apuntate .tarjeta-form { background: var(--arena-2); }
+.formulario label.casilla { display: flex; align-items: flex-start; gap: 12px; font: 400 1rem/1.45 var(--sans); letter-spacing: 0; text-transform: none; color: var(--tinta); cursor: pointer; }
+.formulario .casilla input { width: 20px; height: 20px; min-height: 0; margin: 2px 0 0; flex: none; accent-color: var(--mar); padding: 0; }
+.apuntate__permisos { border: 0; padding: 0; margin: 6px 0 0; display: grid; gap: 14px; }
+.apuntate__permisos legend { font: 500 .72rem/1.3 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--tierra); margin-bottom: 14px; padding: 0; }
+.apuntate__nota { margin: 0; font: 400 .9rem/1.5 var(--sans); letter-spacing: 0; text-transform: none; color: var(--tierra); }
+.apuntate__codigo { text-align: center; margin: 28px 0 0; }
+.apuntate__codigo a { color: var(--mar); }
+.apuntate__tel { position: relative; display: block; }
+.apuntate__bandera { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 1.4rem; line-height: 1; pointer-events: none; }
