@@ -834,3 +834,14 @@ html:not(.js) .tienda-fotos__ver, .tienda-grupo.abierto .tienda-fotos__ver { dis
 .apuntate__codigo a { color: var(--mar); }
 .apuntate__tel { position: relative; display: block; }
 .apuntate__bandera { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 1.4rem; line-height: 1; pointer-events: none; }
+
+/* Encuentra: precios plegados (se abren al tocar «Precios») */
+.precios-encuentra__plegable > summary { list-style: none; display: flex; align-items: baseline; gap: 14px; cursor: pointer; padding: 14px 0; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+.precios-encuentra__plegable > summary::-webkit-details-marker { display: none; }
+.precios-encuentra__plegable > summary h2 { margin: 0; }
+.precios-encuentra__desde { color: var(--tierra); font: 400 .95rem var(--sans); }
+.precios-encuentra__flecha { margin-left: auto; width: 10px; height: 10px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-3px) rotate(45deg); transition: transform .2s; align-self: center; }
+.precios-encuentra__plegable[open] > summary { border-bottom-color: transparent; }
+.precios-encuentra__plegable[open] .precios-encuentra__flecha { transform: translateY(2px) rotate(-135deg); }
+.precios-encuentra__plegable[open] .precios-encuentra__lista { margin-top: 6px; }
+.precios-encuentra__plegable[open] .precios-encuentra__nota { padding-bottom: 16px; border-bottom: 1px solid var(--linea); }
