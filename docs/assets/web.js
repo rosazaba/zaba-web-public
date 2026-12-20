@@ -508,6 +508,14 @@
     if (n.charAt(0) === "+") for (var i = 4; i > 0 && !p; i--) p = PREFIJOS[n.slice(1, 1 + i)] || null;
     bandera.textContent = p ? String.fromCodePoint.apply(null, p.split("").map(function (c) { return 127397 + c.charCodeAt(0); })) : "";
   });
+  // Prefijo según el idioma elegido (se puede cambiar): solo si el teléfono está vacío o solo tiene un prefijo
+  var PREFIJO_IDIOMA = {"Español": "+34", "Inglés": "+44", "Francés": "+33", "Alemán": "+49", "Italiano": "+39", "Portugués": "+351"};
+  function ponerPrefijo() {
+    var p = PREFIJO_IDIOMA[idioma.value];
+    if (p && /^\s*(\+\d{0,4})?\s*$/.test(tel.value)) { tel.value = p + " "; tel.dispatchEvent(new Event("input")); }
+  }
+  ponerPrefijo();
+  idioma.addEventListener("change", ponerPrefijo);
   function fecha(v) { return v ? v.split("-").reverse().join("/") : ""; }
   function si(n) { return f.elements[n].checked ? "Sí" : "No"; }
   f.addEventListener("submit", function (e) {
@@ -521,7 +529,7 @@
       "Salida: " + fecha(v("salida")),
       "Teléfono: " + v("telefono"),
       "Email: " + v("email"),
-      "Permiso galería: " + si("permiso_galeria"),
+      "Permiso galería: Sí",
       "Permiso escuela: " + si("permiso_escuela"),
       "Permiso portafolio: " + si("permiso_portafolio")];
     lineas.push("Tutor (si es menor): " + (menor.checked ? (v("tutor") ? v("tutor") + " · " : "") + (menor14.checked ? "menor de 14" : "14-17 años") : ""));

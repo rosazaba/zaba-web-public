@@ -85,9 +85,6 @@
         <label>Llegada<input name="llegada" type="date"></label>
         <label>Salida<input name="salida" type="date"></label>
         <label>Email (opcional)<input name="email" type="email" autocomplete="email"></label>
-        <label>¿Cómo prefieres pagar?<select name="pago" required>
-          <option value="" disabled selected>Elige…</option>
-<option value="Bizum">Bizum</option><option value="Transferencia">Transferencia inmediata</option><option value="Efectivo">Efectivo</option>        </select></label>
 
         <label class="casilla ancho-total"><input type="checkbox" name="menor" data-menor> <span>Soy menor de 18 años</span></label>
         <div class="ancho-total apuntate__menor" data-tutor hidden>
@@ -110,10 +107,12 @@
           <label class="casilla"><input type="radio" name="interes" value="1 foto (12 €)"> <span>1 foto · <b>12 €</b></span></label>
           <label class="casilla"><input type="radio" name="interes" value="Se lo piensa"> <span>Me interesa, pero me lo pienso</span></label>
         </fieldset>
+        <label class="ancho-total">¿Cómo prefieres pagar?<select name="pago" required>
+          <option value="" disabled selected>Elige…</option>
+<option value="Bizum">Bizum</option><option value="Transferencia">Transferencia inmediata</option><option value="Efectivo">Efectivo</option>        </select></label>
 
         <fieldset class="apuntate__permisos ancho-total">
           <legend>Permisos</legend>
-          <label class="casilla"><input type="checkbox" name="permiso_galeria" required> <span>Puedes hacerme fotos y ponerlas en una galería privada con código.</span></label>
           <label class="casilla"><input type="checkbox" name="permiso_escuela"> <span>Mi escuela de surf puede usar mis fotos en sus redes.</span></label>
           <label class="casilla"><input type="checkbox" name="permiso_portafolio"> <span>Puedes usar mis fotos en tu web y en tu Instagram (@rosazabafoto y @zabafotouwphoto).</span></label>
           <small class="apuntate__nota">Puedes retirar cualquiera de estos permisos cuando quieras, si cambias de opinión: solo tienes que escribirme por WhatsApp.</small>
@@ -121,7 +120,7 @@
 
         <button class="boton ancho-total" type="submit">Enviar por WhatsApp →</button>
         <p class="apuntate__foto ancho-total">📸 Después de enviarlo, mándame una foto tuya en el mismo chat para reconocerte en el agua (opcional).</p>
-        <p class="apuntate__nota ancho-total">Se abrirá WhatsApp con tus datos ya escritos. Solo tienes que darle a enviar.</p>
+        <p class="apuntate__nota ancho-total">Se abrirá WhatsApp con tus datos ya escritos. Solo tienes que darle a enviar. Al enviarlo, aceptas que te haga fotos y las ponga en tu galería privada con código.</p>
         <p class="apuntate__nota apuntate__legal ancho-total">Protección de datos. Responsable: Rosa Zaba. Finalidad: hacerte las fotos, tu galería privada y, solo si lo marcas, pasárselas a tu escuela o usarlas en mi web e Instagram. Base: tu consentimiento. Tus datos me llegan por WhatsApp y no se los paso a nadie más. Puedes ver, corregir o borrar tus datos, o retirar un permiso, escribiéndome. Más información: <a href="../../es/legal/">Aviso legal y privacidad</a></p>
         <p class="formulario__estado ancho-total" role="status" aria-live="polite"></p>
       </form>
