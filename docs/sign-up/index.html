@@ -21,7 +21,7 @@
 <meta property="og:url" content="https://rosazaba.com/sign-up/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/estilos.css?v=ef3da8b0">
+<link rel="stylesheet" href="../assets/estilos.css?v=ad7ad659">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://rosazaba.com/#negocio", "name": "Zaba", "description": "Zaba — surf and diving photography. Portfolio, surf and underwater photo sessions, and prints.", "url": "https://rosazaba.com/", "knowsLanguage": ["en", "es", "fr", "de"], "logo": "https://rosazaba.com/img/logo/logo.svg", "telephone": "+34619811240", "sameAs": ["https://www.instagram.com/rosazabafoto/"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "My services", "item": "https://rosazaba.com/"}, {"@type": "ListItem", "position": 2, "name": "Sign up", "item": "https://rosazaba.com/sign-up/"}]}]}</script>
 <script>(function(){try{if(document.referrer.indexOf(location.host)>-1)return;var l=(navigator.language||"").slice(0,2).toLowerCase();if(["es","fr","de"].indexOf(l)>-1)location.replace("../es/sign-up/".replace("/es/","/"+l+"/")+location.search)}catch(e){}})();</script></head>
 <body class="pagina-apuntate">
@@ -96,6 +96,7 @@
         <fieldset class="apuntate__permisos apuntate__interes ancho-total">
           <legend>What are you interested in? (optional, no commitment)</legend>
           <small class="apuntate__nota">I&#39;ll take your photos either way and, when they&#39;re ready, you&#39;ll see your gallery and choose the ones you want.</small>
+          <div data-solo="individual">
           <div class="apuntate__reserva">
             <p class="apuntate__grupo">Advance booking<br><span class="apuntate__mejor">⭐ Best option</span></p>
             <label class="casilla"><input type="radio" name="interes" value="Galería completa reserva (40 €)"> <span>Full gallery · <b>40 €</b> · min. 20 photos<br><em class="apuntate__ahorro">Save €10</em></span></label>
@@ -105,9 +106,16 @@
           <label class="casilla"><input type="radio" name="interes" value="Pack 15 fotos (35 €)"> <span>15-photo pack · <b>35 €</b></span></label>
           <label class="casilla"><input type="radio" name="interes" value="Pack 5 fotos (25 €)"> <span>5-photo pack · <b>25 €</b></span></label>
           <label class="casilla"><input type="radio" name="interes" value="1 foto (12 €)"> <span>1 photo · <b>12 €</b></span></label>
+          </div>
+          <div data-solo="grupo" hidden>
+          <p class="apuntate__grupo">As a group</p>
+          <small class="apuntate__nota">Full gallery for each person · min. 20 photos per person. Each person fills in their own form.</small>
+          <label class="casilla"><input type="radio" name="interes" value="Pack amigos (70 € reserva / 90 € después)" data-grupo> <span>Friends pack (2 people) · <b>€70</b> booked in advance · €90 after</span></label>
+          <label class="casilla"><input type="radio" name="interes" value="Pack grupo (30 €/persona reserva / 40 € después)" data-grupo> <span>Group pack (3 or more) · <b>€30</b> per person booked in advance · €40 after</span></label>
+          <label data-companeros hidden>Who&#39;s coming with you? (names)<input type="text" name="companeros" autocomplete="off"></label>
+          </div>
           <label class="casilla"><input type="radio" name="interes" value="Se lo piensa"> <span>I&#39;m interested, but I&#39;ll think about it</span></label>
-                  <p class="apuntate__grupo-nota">👥 Coming as a group or family? <a href="https://wa.me/34619811240?text=Hi%20Rosa%21%20We%27re%20a%20group%20and%20we%27d%20like%20photos%20of%20our%20surf%20lesson." target="_blank" rel="noopener">Message me and I&#39;ll give you a special price.</a></p>
-</fieldset>
+        </fieldset>
         <label class="ancho-total">How would you prefer to pay?<select name="pago" required>
           <option value="" disabled selected>Choose…</option>
 <option value="Bizum">Bizum (Spanish bank)</option><option value="Transferencia">Instant bank transfer</option><option value="Efectivo">Cash</option>        </select></label>
@@ -141,6 +149,6 @@
 </footer>
 
 
-<script src="../assets/web.js?v=cc2bebd6" defer></script>
+<script src="../assets/web.js?v=9cab5f4c" defer></script>
 </body>
 </html>

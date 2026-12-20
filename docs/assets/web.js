@@ -492,10 +492,13 @@
   // Primera pregunta, el idioma: si tiene versión de la web, la página pasa a ese idioma (?idioma= lo deja elegido)
   var idioma = f.elements.idioma, CODIGO = {"Inglés": "en", "Español": "es", "Francés": "fr", "Alemán": "de"};
   var elegido = new URLSearchParams(location.search).get("idioma");
+  // ?tipo=grupo (QR de la hoja de grupos, botón de grupos en Encuentra): solo los packs de grupo; sin él, solo los individuales
+  var tipo = new URLSearchParams(location.search).get("tipo") === "grupo" ? "grupo" : "individual";
+  [].forEach.call(f.querySelectorAll("[data-solo]"), function (b) { b.hidden = b.getAttribute("data-solo") !== tipo; });
   if (elegido && [].some.call(idioma.options, function (o) { return o.value === elegido; })) idioma.value = elegido;
   idioma.addEventListener("change", function () {
     var c = CODIGO[idioma.value], destino = c && idioma.getAttribute("data-url-" + c);
-    if (c && c !== document.documentElement.lang && destino) location.href = destino + "?idioma=" + encodeURIComponent(idioma.value);
+    if (c && c !== document.documentElement.lang && destino) location.href = destino + "?idioma=" + encodeURIComponent(idioma.value) + (tipo === "grupo" ? "&tipo=grupo" : "");
   });
   // Prefijo del móvil → bandera al lado
   var PREFIJOS = {"34":"ES","44":"GB","353":"IE","61":"AU","64":"NZ","1":"US","49":"DE","43":"AT","33":"FR","39":"IT","351":"PT","55":"BR",
@@ -537,6 +540,12 @@
     aviso.hidden = !lista.length;
     aviso.textContent = lista.length ? f.dataset.falta + " " + lista.map(etiqueta).join(" · ") : "";
   }
+  // Pack amigos o grupo: pregunta con quién viene
+  var companeros = f.querySelector("[data-companeros]");
+  if (companeros) f.addEventListener("change", function () {
+    var i = f.querySelector("input[name=interes]:checked");
+    companeros.hidden = !(i && i.hasAttribute("data-grupo"));
+  });
   f.addEventListener("input", function () { if (!aviso.hidden) marcar(faltan()); });
   f.addEventListener("change", function () { if (!aviso.hidden) marcar(faltan()); });
   f.addEventListener("submit", function (e) {
@@ -560,6 +569,7 @@
     lineas.push("Pago preferido: " + v("pago"));
     var interes = f.querySelector("input[name=interes]:checked");
     lineas.push("Interés: " + (interes ? interes.value : ""));
+    if (interes && interes.hasAttribute("data-grupo")) lineas.push("Viene con: " + v("companeros"));
     lineas.push("", f.dataset.foto);
     // WhatsApp en otra pestaña; si el móvil la bloquea, en esta misma
     var enlace = "https://wa.me/" + f.dataset.whatsapp + "?text=" + encodeURIComponent(lineas.join("\n"));

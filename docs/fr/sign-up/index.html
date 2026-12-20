@@ -21,7 +21,7 @@
 <meta property="og:url" content="https://rosazaba.com/fr/sign-up/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/estilos.css?v=ef3da8b0">
+<link rel="stylesheet" href="../../assets/estilos.css?v=ad7ad659">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://rosazaba.com/#negocio", "name": "Zaba", "description": "Zaba — photographie de surf et de plongée. Portfolio, séances photo de surf et de plongée, et tirages.", "url": "https://rosazaba.com/fr/", "knowsLanguage": ["en", "es", "fr", "de"], "logo": "https://rosazaba.com/img/logo/logo.svg", "telephone": "+34619811240", "sameAs": ["https://www.instagram.com/rosazabafoto/"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Mes services", "item": "https://rosazaba.com/fr/"}, {"@type": "ListItem", "position": 2, "name": "Inscription", "item": "https://rosazaba.com/fr/sign-up/"}]}]}</script>
 </head>
 <body class="pagina-apuntate">
@@ -96,6 +96,7 @@
         <fieldset class="apuntate__permisos apuntate__interes ancho-total">
           <legend>Qu&#39;est-ce qui t&#39;intéresse ? (facultatif, sans engagement)</legend>
           <small class="apuntate__nota">Je te prends en photo de toute façon et, quand elles sont prêtes, tu vois ta galerie et tu choisis celles que tu veux.</small>
+          <div data-solo="individual">
           <div class="apuntate__reserva">
             <p class="apuntate__grupo">Réservation anticipée<br><span class="apuntate__mejor">⭐ La meilleure option</span></p>
             <label class="casilla"><input type="radio" name="interes" value="Galería completa reserva (40 €)"> <span>Galerie complète · <b>40 €</b> · min. 20 photos<br><em class="apuntate__ahorro">Tu économises 10 €</em></span></label>
@@ -105,9 +106,16 @@
           <label class="casilla"><input type="radio" name="interes" value="Pack 15 fotos (35 €)"> <span>Pack 15 photos · <b>35 €</b></span></label>
           <label class="casilla"><input type="radio" name="interes" value="Pack 5 fotos (25 €)"> <span>Pack 5 photos · <b>25 €</b></span></label>
           <label class="casilla"><input type="radio" name="interes" value="1 foto (12 €)"> <span>1 photo · <b>12 €</b></span></label>
+          </div>
+          <div data-solo="grupo" hidden>
+          <p class="apuntate__grupo">En groupe</p>
+          <small class="apuntate__nota">Galerie complète pour chaque personne · min. 20 photos par personne. Chacun remplit son formulaire.</small>
+          <label class="casilla"><input type="radio" name="interes" value="Pack amigos (70 € reserva / 90 € después)" data-grupo> <span>Pack amis (2 personnes) · <b>70 €</b> en réservant · 90 € après</span></label>
+          <label class="casilla"><input type="radio" name="interes" value="Pack grupo (30 €/persona reserva / 40 € después)" data-grupo> <span>Pack groupe (3 ou plus) · <b>30 €</b> par personne en réservant · 40 € après</span></label>
+          <label data-companeros hidden>Avec qui viens-tu ? (prénoms)<input type="text" name="companeros" autocomplete="off"></label>
+          </div>
           <label class="casilla"><input type="radio" name="interes" value="Se lo piensa"> <span>Ça m&#39;intéresse, mais je vais y réfléchir</span></label>
-                  <p class="apuntate__grupo-nota">👥 Vous venez en groupe ou en famille ? <a href="https://wa.me/34619811240?text=Salut%20Rosa%20%21%20Nous%20sommes%20un%20groupe%20et%20nous%20aimerions%20des%20photos%20de%20notre%20cours%20de%20surf." target="_blank" rel="noopener">Écris-moi et je vous fais un prix spécial.</a></p>
-</fieldset>
+        </fieldset>
         <label class="ancho-total">Comment préfères-tu payer ?<select name="pago" required>
           <option value="" disabled selected>Choisis…</option>
 <option value="Bizum">Bizum (banque espagnole)</option><option value="Transferencia">Virement instantané</option><option value="Efectivo">Espèces</option>        </select></label>
@@ -141,6 +149,6 @@
 </footer>
 
 
-<script src="../../assets/web.js?v=cc2bebd6" defer></script>
+<script src="../../assets/web.js?v=9cab5f4c" defer></script>
 </body>
 </html>

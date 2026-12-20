@@ -21,7 +21,7 @@
 <meta property="og:url" content="https://rosazaba.com/es/sign-up/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/estilos.css?v=ef3da8b0">
+<link rel="stylesheet" href="../../assets/estilos.css?v=ad7ad659">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://rosazaba.com/#negocio", "name": "Zaba", "description": "Zaba — fotografía de surf y buceo. Portfolio, sesiones de fotos de surf y buceo, y copias impresas.", "url": "https://rosazaba.com/es/", "knowsLanguage": ["en", "es", "fr", "de"], "logo": "https://rosazaba.com/img/logo/logo.svg", "telephone": "+34619811240", "sameAs": ["https://www.instagram.com/rosazabafoto/"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Servicios", "item": "https://rosazaba.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Apúntate", "item": "https://rosazaba.com/es/sign-up/"}]}]}</script>
 </head>
 <body class="pagina-apuntate">
@@ -96,6 +96,7 @@
         <fieldset class="apuntate__permisos apuntate__interes ancho-total">
           <legend>¿Qué te interesa? (opcional, no te compromete a nada)</legend>
           <small class="apuntate__nota">Te hago las fotos igual y, cuando estén listas, ves tu galería y eliges las que quieras.</small>
+          <div data-solo="individual">
           <div class="apuntate__reserva">
             <p class="apuntate__grupo">Venta anticipada<br><span class="apuntate__mejor">⭐ La mejor opción</span></p>
             <label class="casilla"><input type="radio" name="interes" value="Galería completa reserva (40 €)"> <span>Galería completa · <b>40 €</b> · mín. 20 fotos<br><em class="apuntate__ahorro">Ahorras 10 €</em></span></label>
@@ -105,9 +106,16 @@
           <label class="casilla"><input type="radio" name="interes" value="Pack 15 fotos (35 €)"> <span>Pack 15 fotos · <b>35 €</b></span></label>
           <label class="casilla"><input type="radio" name="interes" value="Pack 5 fotos (25 €)"> <span>Pack 5 fotos · <b>25 €</b></span></label>
           <label class="casilla"><input type="radio" name="interes" value="1 foto (12 €)"> <span>1 foto · <b>12 €</b></span></label>
+          </div>
+          <div data-solo="grupo" hidden>
+          <p class="apuntate__grupo">En grupo</p>
+          <small class="apuntate__nota">Galería completa para cada persona · mín. 20 fotos por persona. Cada uno rellena su formulario.</small>
+          <label class="casilla"><input type="radio" name="interes" value="Pack amigos (70 € reserva / 90 € después)" data-grupo> <span>Pack amigos (2 personas) · <b>70 €</b> con reserva · 90 € después</span></label>
+          <label class="casilla"><input type="radio" name="interes" value="Pack grupo (30 €/persona reserva / 40 € después)" data-grupo> <span>Pack grupo (3 o más) · <b>30 €</b> por persona con reserva · 40 € después</span></label>
+          <label data-companeros hidden>¿Con quién vienes? (nombres)<input type="text" name="companeros" autocomplete="off"></label>
+          </div>
           <label class="casilla"><input type="radio" name="interes" value="Se lo piensa"> <span>Me interesa, pero me lo pienso</span></label>
-                  <p class="apuntate__grupo-nota">👥 ¿Venís en grupo o en familia? <a href="https://wa.me/34619811240?text=%C2%A1Hola%20Rosa%21%20Somos%20un%20grupo%20y%20nos%20gustar%C3%ADa%20fotos%20de%20nuestra%20clase%20de%20surf." target="_blank" rel="noopener">Escríbeme y os hago un precio especial.</a></p>
-</fieldset>
+        </fieldset>
         <label class="ancho-total">¿Cómo prefieres pagar?<select name="pago" required>
           <option value="" disabled selected>Elige…</option>
 <option value="Bizum">Bizum</option><option value="Transferencia">Transferencia inmediata</option><option value="Efectivo">Efectivo</option>        </select></label>
@@ -141,6 +149,6 @@
 </footer>
 
 
-<script src="../../assets/web.js?v=cc2bebd6" defer></script>
+<script src="../../assets/web.js?v=9cab5f4c" defer></script>
 </body>
 </html>
