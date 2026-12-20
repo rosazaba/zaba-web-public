@@ -518,8 +518,32 @@
   idioma.addEventListener("change", ponerPrefijo);
   function fecha(v) { return v ? v.split("-").reverse().join("/") : ""; }
   function si(n) { return f.elements[n].checked ? "Sí" : "No"; }
+  // Si falta algo obligatorio: se marca en rojo, se dice qué falta y se va al primero
+  var aviso = f.querySelector("[data-falta-aviso]");
+  function etiqueta(campo) {
+    var l = campo.closest("label");
+    return l ? l.firstChild.textContent.trim() : campo.name;
+  }
+  function vacio(campo) {
+    if (campo.name === "telefono") return campo.value.replace(/\D/g, "").length < 8;   // el prefijo solo no vale
+    return !campo.value.trim();
+  }
+  function faltan() {
+    return [].filter.call(f.querySelectorAll("[required]"), function (c) { return !c.closest("[hidden]") && vacio(c); });
+  }
+  function marcar(lista) {
+    [].forEach.call(f.querySelectorAll(".falta"), function (l) { l.classList.remove("falta"); });
+    lista.forEach(function (c) { var l = c.closest("label"); if (l) l.classList.add("falta"); });
+    aviso.hidden = !lista.length;
+    aviso.textContent = lista.length ? f.dataset.falta + " " + lista.map(etiqueta).join(" · ") : "";
+  }
+  f.addEventListener("input", function () { if (!aviso.hidden) marcar(faltan()); });
+  f.addEventListener("change", function () { if (!aviso.hidden) marcar(faltan()); });
   f.addEventListener("submit", function (e) {
     e.preventDefault();
+    var lista = faltan();
+    marcar(lista);
+    if (lista.length) { lista[0].scrollIntoView({ behavior: "smooth", block: "center" }); lista[0].focus({ preventScroll: true }); return; }
     var v = function (n) { return f.elements[n].value.trim(); };
     var lineas = [f.dataset.saludo, "",
       "Escuela / lugar: " + v("escuela"),

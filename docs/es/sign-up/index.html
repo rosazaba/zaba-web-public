@@ -19,12 +19,10 @@
 <meta property="og:title" content="Apúntate y recibe tus fotos de surf — Zaba">
 <meta property="og:description" content="Apúntate antes de tu clase de surf en Fuerteventura y recibe tu galería privada de fotos con código.">
 <meta property="og:url" content="https://rosazaba.com/es/sign-up/">
-<meta property="og:image" content="https://rosazaba.com/img/compartir.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../../img/logo/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="icon" href="../../img/logo/favicon-192.png" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="../../img/logo/apple-touch-icon.png">
-<link rel="stylesheet" href="../../assets/estilos.css?v=76798ad7">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://rosazaba.com/#negocio", "name": "Zaba", "description": "Zaba — fotografía de surf y buceo. Portfolio, sesiones de fotos de surf y buceo, y copias impresas.", "url": "https://rosazaba.com/es/", "knowsLanguage": ["en", "es", "fr", "de"], "image": "https://rosazaba.com/img/compartir.jpg", "logo": "https://rosazaba.com/img/logo/logo.svg", "telephone": "+34619811240", "sameAs": ["https://www.instagram.com/rosazabafoto/"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Servicios", "item": "https://rosazaba.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Apúntate", "item": "https://rosazaba.com/es/sign-up/"}]}]}</script>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/estilos.css?v=5242ee62">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://rosazaba.com/#negocio", "name": "Zaba", "description": "Zaba — fotografía de surf y buceo. Portfolio, sesiones de fotos de surf y buceo, y copias impresas.", "url": "https://rosazaba.com/es/", "knowsLanguage": ["en", "es", "fr", "de"], "logo": "https://rosazaba.com/img/logo/logo.svg", "telephone": "+34619811240", "sameAs": ["https://www.instagram.com/rosazabafoto/"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Servicios", "item": "https://rosazaba.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Apúntate", "item": "https://rosazaba.com/es/sign-up/"}]}]}</script>
 </head>
 <body class="pagina-apuntate">
 
@@ -77,7 +75,7 @@
 <section class="apuntate">
   <div class="estrecho">
     <div class="tarjeta-form">
-      <form class="formulario formulario--fresco" data-apuntate data-whatsapp="34619811240"
+      <form class="formulario formulario--fresco" novalidate data-apuntate data-falta="Falta por rellenar:" data-whatsapp="34619811240"
             data-saludo="¡Hola Rosa! Me apunto a las fotos de surf 🏄" data-foto="📸 Te mando una foto mía para que me reconozcas" data-gracias="¡Gracias! Si no se ha abierto WhatsApp, vuelve a tocar el botón.">
         <label class="ancho-total apuntate__idioma">Idioma<select name="idioma" translate="no" data-idioma data-url-en="../../sign-up/" data-url-es="../../es/sign-up/" data-url-fr="../../fr/sign-up/" data-url-de="../../de/sign-up/">
 <option value="Inglés">English</option><option value="Español" selected>Español</option><option value="Francés">Français</option><option value="Alemán">Deutsch</option><option value="Italiano">Italiano</option><option value="Portugués">Português</option><option value="Otro">Otro</option>        </select></label>
@@ -116,10 +114,11 @@
         <fieldset class="apuntate__permisos ancho-total">
           <legend>Permisos</legend>
           <label class="casilla"><input type="checkbox" name="permiso_escuela"> <span>Mi escuela de surf puede usar mis fotos en sus redes.</span></label>
-          <label class="casilla"><input type="checkbox" name="permiso_portafolio"> <span>Puedes usar mis fotos en tu web y en tus redes sociales.</span></label>
+          <label class="casilla"><input type="checkbox" name="permiso_portafolio"> <span>Puedes usar mis fotos en tu web y en tu Instagram (@rosazabafoto y @zabafotouwphoto).</span></label>
           <small class="apuntate__nota">Puedes retirar cualquiera de estos permisos cuando quieras, si cambias de opinión: solo tienes que escribirme por WhatsApp.</small>
         </fieldset>
 
+        <p class="apuntate__falta ancho-total" data-falta-aviso role="alert" hidden></p>
         <button class="boton ancho-total" type="submit">Enviar por WhatsApp →</button>
         <p class="apuntate__foto ancho-total">📸 Después de enviarlo, mándame una foto tuya en el mismo chat para reconocerte en el agua (opcional).</p>
         <p class="apuntate__nota ancho-total">Se abrirá WhatsApp con tus datos ya escritos. Solo tienes que darle a enviar. Al enviarlo, aceptas que te haga fotos y las ponga en tu galería privada con código.</p>
@@ -141,6 +140,6 @@
 </footer>
 
 
-<script src="../../assets/web.js?v=a5de1006" defer></script>
+<script src="../../assets/web.js?v=a2a5aa75" defer></script>
 </body>
 </html>
