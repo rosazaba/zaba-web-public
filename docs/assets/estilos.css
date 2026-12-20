@@ -867,3 +867,13 @@ html:not(.js) .tienda-fotos__ver, .tienda-grupo.abierto .tienda-fotos__ver { dis
 .formulario label.falta { color: #B4432B; }
 .formulario label.falta input, .formulario label.falta select { border-color: #B4432B; border-bottom-width: 2px; background: #FBEDE7; }
 .apuntate__falta { margin: 0; padding: 10px 14px; border-left: 3px solid #B4432B; background: #FBEDE7; color: #8E3320; font-size: .92rem; }
+/* Encuentra: reserva la próxima clase y grupos */
+.ofertas { display: grid; gap: 14px; margin-top: 22px; }
+@media (min-width: 760px) { .ofertas { grid-template-columns: 1fr 1fr; } }
+.oferta { padding: 18px 20px; background: var(--arena-2); border-radius: var(--radio, 4px); display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.oferta--reserva { border: 1.5px solid var(--mar, #2F6B66); background: var(--arena, #F6F1E8); }
+.oferta__titulo { margin: 0; font-weight: 500; font-size: 1.05rem; }
+.oferta__texto { margin: 0; }
+.oferta__boton { margin-top: 4px; }
+.apuntate__grupo-nota { margin: 14px 0 0; font-size: .9rem; }
+.apuntate__grupo-nota a { color: var(--mar, #2F6B66); }
