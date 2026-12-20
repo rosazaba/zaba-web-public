@@ -561,7 +561,11 @@
     var interes = f.querySelector("input[name=interes]:checked");
     lineas.push("Interés: " + (interes ? interes.value : ""));
     lineas.push("", f.dataset.foto);
-    window.open("https://wa.me/" + f.dataset.whatsapp + "?text=" + encodeURIComponent(lineas.join("\n")), "_blank", "noopener");
+    // WhatsApp en otra pestaña; si el móvil la bloquea, en esta misma
+    var enlace = "https://wa.me/" + f.dataset.whatsapp + "?text=" + encodeURIComponent(lineas.join("\n"));
+    var ventana = null;
+    try { ventana = window.open(enlace, "_blank"); } catch (err) {}
+    if (ventana) { try { ventana.opener = null; } catch (err) {} } else { location.href = enlace; }
     f.querySelector(".formulario__estado").textContent = f.dataset.gracias;
   });
 })();
