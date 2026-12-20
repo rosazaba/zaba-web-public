@@ -875,8 +875,5 @@ html:not(.js) .tienda-fotos__ver, .tienda-grupo.abierto .tienda-fotos__ver { dis
 .oferta__titulo { margin: 0; font-weight: 500; font-size: 1.05rem; }
 .oferta__texto { margin: 0; }
 .oferta__boton { margin-top: 4px; }
-.oferta__botones { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 4px; }
-.oferta__botones .oferta__boton { margin-top: 0; }
-.oferta__whatsapp { color: var(--mar, #2F6B66); text-decoration: underline; text-underline-offset: 3px; }
 .apuntate__grupo-nota { margin: 14px 0 0; font-size: .9rem; }
 .apuntate__grupo-nota a { color: var(--mar, #2F6B66); }
