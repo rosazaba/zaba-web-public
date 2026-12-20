@@ -484,24 +484,29 @@
 (function () {
   var f = document.querySelector("[data-apuntate]");
   if (!f) return;
-  var menor = f.querySelector("[data-menor]"), tutor = f.querySelector("[data-tutor]");
-  menor.addEventListener("change", function () {
-    tutor.hidden = !menor.checked;
-    tutor.querySelector("input").required = menor.checked;
+  // Menor de 18: aparece «menos de 14» y el nombre del tutor (obligatorio con menos de 14)
+  var menor = f.querySelector("[data-menor]"), tutor = f.querySelector("[data-tutor]"), menor14 = f.querySelector("[data-menor14]");
+  function tutorObligatorio() { tutor.querySelector("input[name=tutor]").required = menor.checked && menor14.checked; }
+  menor.addEventListener("change", function () { tutor.hidden = !menor.checked; if (!menor.checked) menor14.checked = false; tutorObligatorio(); });
+  menor14.addEventListener("change", tutorObligatorio);
+  // Primera pregunta, el idioma: si tiene versión de la web, la página pasa a ese idioma (?idioma= lo deja elegido)
+  var idioma = f.elements.idioma, CODIGO = {"Inglés": "en", "Español": "es", "Francés": "fr", "Alemán": "de"};
+  var elegido = new URLSearchParams(location.search).get("idioma");
+  if (elegido && [].some.call(idioma.options, function (o) { return o.value === elegido; })) idioma.value = elegido;
+  idioma.addEventListener("change", function () {
+    var c = CODIGO[idioma.value], destino = c && idioma.getAttribute("data-url-" + c);
+    if (c && c !== document.documentElement.lang && destino) location.href = destino + "?idioma=" + encodeURIComponent(idioma.value);
   });
-  // Prefijo del móvil → bandera al lado y, si no han tocado el idioma, el de su país (si el país tiene uno solo de la lista)
-  var PREFIJOS = {"34":["ES","Español"],"44":["GB","Inglés"],"353":["IE","Inglés"],"61":["AU","Inglés"],"64":["NZ","Inglés"],
-    "49":["DE","Alemán"],"43":["AT","Alemán"],"33":["FR","Francés"],"39":["IT","Italiano"],"351":["PT","Portugués"],"55":["BR","Portugués"],
-    "52":["MX","Español"],"54":["AR","Español"],"56":["CL","Español"],"57":["CO","Español"],"58":["VE","Español"],"51":["PE","Español"],"598":["UY","Español"],
-    "41":["CH"],"32":["BE"],"352":["LU"],"31":["NL"],"45":["DK"],"46":["SE"],"47":["NO"],"358":["FI"],"48":["PL"],"420":["CZ"],"7":["RU"],"27":["ZA"],"972":["IL"]};
-  var tel = f.elements.telefono, idioma = f.elements.idioma, bandera = f.querySelector("[data-bandera]"), idiomaTocado = false;
-  idioma.addEventListener("change", function () { idiomaTocado = true; });
+  // Prefijo del móvil → bandera al lado
+  var PREFIJOS = {"34":"ES","44":"GB","353":"IE","61":"AU","64":"NZ","1":"US","49":"DE","43":"AT","33":"FR","39":"IT","351":"PT","55":"BR",
+    "52":"MX","54":"AR","56":"CL","57":"CO","58":"VE","51":"PE","598":"UY","41":"CH","32":"BE","352":"LU","31":"NL","45":"DK","46":"SE",
+    "47":"NO","358":"FI","48":"PL","420":"CZ","7":"RU","27":"ZA","972":"IL"};
+  var tel = f.elements.telefono, bandera = f.querySelector("[data-bandera]");
   tel.addEventListener("input", function () {
     var n = tel.value.replace(/[^\d+]/g, ""), p = null;
     if (n.indexOf("00") === 0) n = "+" + n.slice(2);
     if (n.charAt(0) === "+") for (var i = 4; i > 0 && !p; i--) p = PREFIJOS[n.slice(1, 1 + i)] || null;
-    bandera.textContent = p ? String.fromCodePoint.apply(null, p[0].split("").map(function (c) { return 127397 + c.charCodeAt(0); })) : "";
-    if (p && p[1] && !idiomaTocado) idioma.value = p[1];
+    bandera.textContent = p ? String.fromCodePoint.apply(null, p.split("").map(function (c) { return 127397 + c.charCodeAt(0); })) : "";
   });
   function fecha(v) { return v ? v.split("-").reverse().join("/") : ""; }
   function si(n) { return f.elements[n].checked ? "Sí" : "No"; }
@@ -519,8 +524,11 @@
       "Permiso galería: " + si("permiso_galeria"),
       "Permiso escuela: " + si("permiso_escuela"),
       "Permiso portafolio: " + si("permiso_portafolio")];
-    lineas.push("Tutor (si es menor): " + (menor.checked ? v("tutor") : ""));
+    lineas.push("Tutor (si es menor): " + (menor.checked ? (v("tutor") ? v("tutor") + " · " : "") + (menor14.checked ? "menor de 14" : "14-17 años") : ""));
     lineas.push("Pago preferido: " + v("pago"));
+    var interes = f.querySelector("input[name=interes]:checked");
+    lineas.push("Interés: " + (interes ? interes.value : ""));
+    lineas.push("", f.dataset.foto);
     window.open("https://wa.me/" + f.dataset.whatsapp + "?text=" + encodeURIComponent(lineas.join("\n")), "_blank", "noopener");
     f.querySelector(".formulario__estado").textContent = f.dataset.gracias;
   });

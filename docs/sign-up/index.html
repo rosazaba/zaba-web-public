@@ -76,11 +76,11 @@
   <div class="estrecho">
     <div class="tarjeta-form">
       <form class="formulario formulario--fresco" data-apuntate data-whatsapp="34619811240"
-            data-saludo="Hi Rosa! I&#39;d like to sign up for surf photos 🏄" data-gracias="Thanks! If WhatsApp didn&#39;t open, tap the button again.">
+            data-saludo="Hi Rosa! I&#39;d like to sign up for surf photos 🏄" data-foto="📸 I&#39;m sending you a photo of me so you can recognise me" data-gracias="Thanks! If WhatsApp didn&#39;t open, tap the button again.">
+        <label class="ancho-total apuntate__idioma">Language · Idioma · Langue · Sprache<select name="idioma" data-idioma data-url-en="../sign-up/" data-url-es="../es/sign-up/" data-url-fr="../fr/sign-up/" data-url-de="../de/sign-up/">
+<option value="Inglés" selected>English</option><option value="Español">Español</option><option value="Francés">Français</option><option value="Alemán">Deutsch</option><option value="Italiano">Italiano</option><option value="Portugués">Português</option><option value="Otro">Other</option>        </select></label>
         <label class="ancho-total">Name and surname<input name="nombre" required autocomplete="name"></label>
         <label>Your WhatsApp (with country code)<span class="apuntate__tel"><input name="telefono" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+44 …"><span class="apuntate__bandera" data-bandera aria-hidden="true"></span></span></label>
-        <label>Language<select name="idioma">
-<option value="Inglés" selected>English</option><option value="Español">Español</option><option value="Francés">Français</option><option value="Alemán">Deutsch</option><option value="Italiano">Italiano</option><option value="Portugués">Português</option><option value="Otro">Other</option>        </select></label>
         <label class="ancho-total">Surf school or accommodation<input name="escuela" required></label>
         <label>Arrival<input name="llegada" type="date"></label>
         <label>Departure<input name="salida" type="date"></label>
@@ -90,17 +90,39 @@
 <option value="Bizum">Bizum (Spanish bank)</option><option value="Transferencia">Instant bank transfer</option><option value="Efectivo">Cash</option>        </select></label>
 
         <label class="casilla ancho-total"><input type="checkbox" name="menor" data-menor> <span>I&#39;m under 18</span></label>
-        <label class="ancho-total" data-tutor hidden>Name of your parent or guardian<input name="tutor"><small class="apuntate__nota">If you&#39;re under 18, your parent or guardian gives the permissions below.</small></label>
+        <div class="ancho-total apuntate__menor" data-tutor hidden>
+          <label class="casilla"><input type="checkbox" name="menor14" data-menor14> <span>I&#39;m under 14</span></label>
+          <label>Name of your parent or guardian<input name="tutor"></label>
+          <small class="apuntate__nota">From 14 to 17 you can give the permissions yourself. Under 14, your parent or guardian must fill in and send this form from their own phone.</small>
+        </div>
+
+        <fieldset class="apuntate__permisos apuntate__interes ancho-total">
+          <legend>What are you interested in? (optional, no commitment)</legend>
+          <small class="apuntate__nota">I&#39;ll take your photos either way and, when they&#39;re ready, you&#39;ll see your gallery and choose the ones you want.</small>
+          <div class="apuntate__reserva">
+            <p class="apuntate__grupo">Advance booking<br><span class="apuntate__mejor">⭐ Best option</span></p>
+            <label class="casilla"><input type="radio" name="interes" value="Galería completa reserva (40 €)"> <span>Full gallery · <b>40 €</b> · min. 20 photos<br><em class="apuntate__ahorro">Save €10</em></span></label>
+          </div>
+          <p class="apuntate__grupo">Without booking: choose after seeing your photos</p>
+          <label class="casilla"><input type="radio" name="interes" value="Galería completa (50 €)"> <span>Full gallery · <b>50 €</b> · min. 20 photos</span></label>
+          <label class="casilla"><input type="radio" name="interes" value="Pack 15 fotos (35 €)"> <span>15-photo pack · <b>35 €</b></span></label>
+          <label class="casilla"><input type="radio" name="interes" value="Pack 5 fotos (25 €)"> <span>5-photo pack · <b>25 €</b></span></label>
+          <label class="casilla"><input type="radio" name="interes" value="1 foto (12 €)"> <span>1 photo · <b>12 €</b></span></label>
+          <label class="casilla"><input type="radio" name="interes" value="Se lo piensa"> <span>I&#39;m interested, but I&#39;ll think about it</span></label>
+        </fieldset>
 
         <fieldset class="apuntate__permisos ancho-total">
           <legend>Permissions</legend>
-          <label class="casilla"><input type="checkbox" name="permiso_galeria" required> <span>You can take photos of me and put them in my private gallery with a code.</span></label>
-          <label class="casilla"><input type="checkbox" name="permiso_escuela"> <span>You can share some photos with my surf school.</span></label>
-          <label class="casilla"><input type="checkbox" name="permiso_portafolio"> <span>You can use some photos on your website and Instagram.</span></label>
+          <label class="casilla"><input type="checkbox" name="permiso_galeria" required> <span>You can take photos of me and put them in a private gallery with a code.</span></label>
+          <label class="casilla"><input type="checkbox" name="permiso_escuela"> <span>My surf school can use my photos on its social media.</span></label>
+          <label class="casilla"><input type="checkbox" name="permiso_portafolio"> <span>You can use my photos on your website and on your Instagram (@rosazabafoto and @zabafotouwphoto).</span></label>
+          <small class="apuntate__nota">You can withdraw any of these permissions whenever you want: just message me on WhatsApp.</small>
         </fieldset>
 
         <button class="boton ancho-total" type="submit">Send on WhatsApp →</button>
-        <p class="apuntate__nota ancho-total">WhatsApp will open with your details already written. Just tap send. I only use your details to get your photos to you. I don&#39;t share them with anyone.</p>
+        <p class="apuntate__foto ancho-total">📸 After sending it, send me a photo of yourself in the same chat so I can recognise you in the water (optional).</p>
+        <p class="apuntate__nota ancho-total">WhatsApp will open with your details already written. Just tap send.</p>
+        <p class="apuntate__nota apuntate__legal ancho-total">Data protection. Controller: Rosa Zaba. Purpose: taking your photos, your private gallery and, only if you tick it, sharing them with your school or using them on my website and Instagram. Legal basis: your consent. Your details reach me by WhatsApp and I don&#39;t share them with anyone else. You can see, correct or delete your details, or withdraw a permission, by messaging me. More information: <a href="../legal/">Legal notice and privacy</a></p>
         <p class="formulario__estado ancho-total" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -113,6 +135,7 @@
   <div class="pie__in">
     <a class="logo logo--pie logo--img" href="../" aria-label="Zaba"><img class="logo__claro" src="../img/logo/logo-claro.svg" alt="Zaba" width="606" height="160"></a>
     <p class="pie__frase">The eternal instant, the emotion intact.</p>
+    <a class="pie__legal" href="../legal/">Legal notice and privacy</a>
   </div>
 </footer>
 

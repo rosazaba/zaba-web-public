@@ -381,6 +381,8 @@ html:not(.js) .tira__foto[data-copia] { display: none; }
 .pie__in { max-width: var(--max); margin: 0 auto; padding: 0 var(--margen); display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
 .pie__frase { margin: 0; font: 300 1.15rem/1.45 var(--serif); color: #BFB2A2; max-width: 40ch; text-wrap: balance; }
 .pie a { text-decoration: none; }
+.pie__legal { display: block; font-size: .8rem; color: #9C8F80; }
+.pie__legal:hover { color: #D9CFC1; }
 .logo--pie { color: var(--arena); display: inline-block; }
 
 /* Botón flotante de WhatsApp (solo si hay número) */
@@ -845,3 +847,20 @@ html:not(.js) .tienda-fotos__ver, .tienda-grupo.abierto .tienda-fotos__ver { dis
 .precios-encuentra__plegable[open] .precios-encuentra__flecha { transform: translateY(2px) rotate(-135deg); }
 .precios-encuentra__plegable[open] .precios-encuentra__lista { margin-top: 6px; }
 .precios-encuentra__plegable[open] .precios-encuentra__nota { padding-bottom: 16px; border-bottom: 1px solid var(--linea); }
+.apuntate__foto { margin: 4px 0 0; font: 400 1rem/1.5 var(--sans); letter-spacing: 0; text-transform: none; color: var(--tinta); }
+
+/* Aviso legal y privacidad */
+.legal { padding: 0 0 clamp(56px, 9vw, 96px); }
+.legal h2 { font-weight: 300; font-size: 1.35rem; margin: 2.2em 0 .6em; }
+.legal p { max-width: 68ch; line-height: 1.65; }
+.legal__datos { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0 0 1.2em; }
+.legal__datos dt { color: var(--gris, #6E665E); }
+.legal__datos dd { margin: 0; }
+.apuntate__legal { font-size: .78rem; }
+.apuntate__menor { display: grid; gap: 12px; }
+.apuntate__grupo { margin: 14px 0 2px; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--mar, #2F6B66); }
+.apuntate__interes .casilla b { font-weight: 500; }
+.apuntate__reserva { margin: 10px 0 6px; padding: 4px 16px 14px; border: 1.5px solid var(--mar, #2F6B66); border-radius: var(--radio, 4px); background: var(--arena, #F6F1E8); }
+.apuntate__reserva .casilla { font-size: 1.05rem; }
+.apuntate__mejor { display: inline-block; white-space: nowrap; margin: 4px 0 0 0; padding: 2px 8px; border-radius: 99px; background: var(--mar, #2F6B66); color: #fff; letter-spacing: .06em; font-size: .68rem; }
+.apuntate__ahorro { font-style: normal; font-weight: 500; color: var(--mar, #2F6B66); }
