@@ -738,6 +738,8 @@ html:not(.js) .tienda-fotos__ver, .tienda-grupo.abierto .tienda-fotos__ver { dis
 @media (min-width: 800px) { .precios-encuentra__lista { grid-template-columns: repeat(4, 1fr); } }
 .precio-tarjeta { background: var(--topo); border-radius: var(--radio); padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 4px; }
 .precio-tarjeta--destacada { background: var(--mar); color: #fff; }
+.precio-tarjeta--anticipada { grid-column: 1 / -1; background: var(--arena-2); border: 1.5px solid var(--mar); }
+.precio-tarjeta--anticipada .precio-tarjeta__precio { color: var(--mar); }
 .precio-tarjeta__nombre { font: 400 .95rem var(--sans); }
 .precio-tarjeta__precio { font: 300 clamp(2rem, 6vw, 2.6rem)/1 var(--serif); }
 .precio-tarjeta__detalle { font: 400 .8rem var(--sans); opacity: .8; }
