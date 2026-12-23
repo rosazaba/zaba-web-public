@@ -727,10 +727,13 @@ html:not(.js) .tienda-fotos__ver, .tienda-grupo.abierto .tienda-fotos__ver { dis
   background: linear-gradient(180deg, rgba(40,30,22,0) 20%, rgba(40,30,22,.6) 100%); color: #fff; padding: clamp(16px, 4vw, 24px); opacity: 0; visibility: hidden; transition: opacity .2s; }
 .sesion-tarjeta--privada:hover .codigo--tarjeta, .sesion-tarjeta--privada:focus-within .codigo--tarjeta, .sesion-tarjeta--privada.abierta .codigo--tarjeta { opacity: 1; visibility: visible; }
 .sesion-tarjeta--privada:hover .sesion-tarjeta__texto, .sesion-tarjeta--privada:focus-within .sesion-tarjeta__texto, .sesion-tarjeta--privada.abierta .sesion-tarjeta__texto { visibility: hidden; }
-.sesion-tarjeta .codigo--tarjeta .codigo__campo { flex-basis: 140px; min-height: 44px; background: rgba(255,255,255,.92); }
+.sesion-tarjeta .codigo--tarjeta .codigo__bocadillo { background: rgba(246,241,232,.96); color: var(--tinta); border-radius: var(--radio); padding: 14px 16px; }
+.sesion-tarjeta .codigo--tarjeta .codigo__etiqueta { font-size: .98rem; margin-bottom: 8px; }
+.sesion-tarjeta .codigo--tarjeta .codigo__fila { gap: 8px; }
+.sesion-tarjeta .codigo--tarjeta .codigo__campo { flex: 1 1 120px; min-height: 44px; background: #fff; }
 .sesion-tarjeta .codigo--tarjeta .boton { min-height: 44px; }
-.sesion-tarjeta .codigo--tarjeta .codigo__etiqueta { text-shadow: 0 1px 6px rgba(0,0,0,.4); }
-.sesion-tarjeta .codigo--tarjeta .codigo__error { color: #fff; }
+.codigo__campo::placeholder { text-transform: none; letter-spacing: 0; color: var(--gris); }
+.sesion-tarjeta .codigo--tarjeta .codigo__error { color: #a3402c; margin: 8px 0 0; font-size: .88rem; }
 .sesion-pagina__muestra { margin: 4px 0 22px; color: var(--tierra); max-width: 60ch; }
 /* Encuentra: precios en tarjetas (2 en móvil, 4 en ordenador), la galería completa destacada en --mar */
 .precios-encuentra { padding: clamp(28px, 5vw, 56px) 0 0; }
