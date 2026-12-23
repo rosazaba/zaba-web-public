@@ -747,15 +747,42 @@ html:not(.js) .tienda-fotos__ver, .tienda-grupo.abierto .tienda-fotos__ver { dis
 /* Encuentra: precios en tarjetas (2 en móvil, 4 en ordenador), la galería completa destacada en --mar */
 .precios-encuentra { padding: clamp(28px, 5vw, 56px) 0 0; }
 .precios-encuentra h2, .como-funciona h2 { font: 300 clamp(1.5rem, 3vw, 2rem)/1.1 var(--serif); margin: 0 0 16px; }
-.precios-encuentra__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(2, 1fr); }
-@media (min-width: 800px) { .precios-encuentra__lista { grid-template-columns: repeat(4, 1fr); } }
-.precio-tarjeta { background: var(--topo); border-radius: var(--radio); padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 4px; }
-.precio-tarjeta--destacada { background: var(--mar); color: #fff; }
-.precio-tarjeta--anticipada { grid-column: 1 / -1; background: var(--arena-2); border: 1.5px solid var(--mar); }
+/* Precios: dos grupos con título (venta anticipada en --mar con «Mejor precio» enmarcado; pagar después), columnas finas separadas por líneas, sin cajas */
+.precios-encuentra__grupos { display: grid; gap: 22px; margin-top: 6px; }
+.precios-grupo__titulo { font: 400 .78rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--tierra); margin: 0 0 10px; }
+.precios-grupo--anticipada .precios-grupo__titulo { color: var(--mar); }
+.precios-encuentra__lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+.precio-tarjeta { padding: 18px 14px 20px; display: flex; flex-direction: column; gap: 6px; }
+.precio-tarjeta:nth-child(odd) { padding-left: 0; }
+.precio-tarjeta:nth-child(even) { border-left: 1px solid var(--linea); padding-left: 18px; }
+.precio-tarjeta:nth-child(n+3) { border-top: 1px solid var(--linea); }
+.precio-tarjeta--anticipada { grid-column: 1 / -1; }
 .precio-tarjeta--anticipada .precio-tarjeta__precio { color: var(--mar); }
+.precio-tarjeta__marca { align-self: flex-start; font: 400 .68rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--mar); border: 1px solid var(--mar); border-radius: 999px; padding: 3px 10px; }
 .precio-tarjeta__nombre { font: 400 .95rem var(--sans); }
 .precio-tarjeta__precio { font: 300 clamp(2rem, 6vw, 2.6rem)/1 var(--serif); }
-.precio-tarjeta__detalle { font: 400 .8rem var(--sans); opacity: .8; }
+.precio-tarjeta__detalle { font: 400 .8rem var(--sans); color: var(--gris); }
+/* Móvil: todos los precios en líneas iguales (etiqueta, nombre y detalle a la izquierda; precio a la derecha) */
+@media (max-width: 799px) {
+  .precios-encuentra__lista { grid-template-columns: 1fr; }
+  .precio-tarjeta { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; align-content: center; align-items: center; padding: 14px 0 !important; border-left: 0 !important; }
+  .precio-tarjeta + .precio-tarjeta { border-top: 1px solid var(--linea); }
+  .precio-tarjeta > * { grid-column: 1; }
+  .precio-tarjeta__marca { justify-self: start; margin-bottom: 2px; }
+  .precio-tarjeta__precio { grid-column: 2; grid-row: 1 / span 3; font-size: 1.9rem; }
+}
+@media (min-width: 800px) {
+  .precios-encuentra__grupos { grid-template-columns: 1fr 3fr; gap: 0; }
+  .precios-grupo + .precios-grupo .precios-encuentra__lista, .precios-grupo + .precios-grupo .precios-grupo__titulo { padding-left: 22px; }
+  .precios-grupo + .precios-grupo .precios-encuentra__lista { border-left: 1px solid var(--linea); grid-template-columns: repeat(4, 1fr); }
+  .precios-grupo + .precios-grupo .precio-tarjeta { border-top: 0; }
+  .precios-grupo + .precios-grupo .precio-tarjeta + .precio-tarjeta { border-left: 1px solid var(--linea); padding-left: 18px; }
+  .precio-tarjeta { padding: 22px 18px 24px; }
+  .precio-tarjeta--anticipada { padding-left: 0; padding-right: 22px; height: 100%; box-sizing: border-box; }
+  .precios-encuentra__lista { height: calc(100% - 1.6rem); box-sizing: border-box; }
+}
+.precios-encuentra__apuntate { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 18px; }
+.precios-encuentra__apuntate p { margin: 0; flex: 1 1 320px; font: 400 .95rem/1.5 var(--sans); }
 .precios-encuentra__nota { margin: 14px 0 0; color: var(--tierra); font-size: .92rem; }
 .como-funciona { margin-top: clamp(32px, 5vw, 56px); }
 .como-funciona--arriba { margin-top: 0; padding-top: clamp(28px, 5vw, 56px); }
@@ -863,7 +890,7 @@ html:not(.js) .tienda-fotos__ver, .tienda-grupo.abierto .tienda-fotos__ver { dis
 .precios-encuentra__plegable[open] > summary { border-bottom-color: transparent; }
 .precios-encuentra__plegable[open] .precios-encuentra__flecha { transform: translateY(2px) rotate(-135deg); }
 .precios-encuentra__plegable[open] .precios-encuentra__lista { margin-top: 6px; }
-.precios-encuentra__plegable[open] .precios-encuentra__nota { padding-bottom: 16px; border-bottom: 1px solid var(--linea); }
+.precios-encuentra__plegable[open] .precios-encuentra__apuntate { padding-bottom: 18px; border-bottom: 1px solid var(--linea); }
 .apuntate__foto { margin: 4px 0 0; font: 400 1rem/1.5 var(--sans); letter-spacing: 0; text-transform: none; color: var(--tinta); }
 
 /* Aviso legal y privacidad */
