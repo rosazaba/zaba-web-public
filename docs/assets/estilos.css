@@ -918,6 +918,10 @@ html:not(.js) .tienda-fotos__ver, .tienda-grupo.abierto .tienda-fotos__ver { dis
 .oferta__titulo { margin: 0; font: 300 clamp(1.3rem, 2.2vw, 1.55rem)/1.2 var(--serif); }
 .oferta__texto { margin: 0; color: var(--tierra); }
 .oferta__boton { margin-top: auto; padding-top: 0; }
+/* El botón de WhatsApp va siempre en una línea, en todos los idiomas: en pantallas estrechas, menos espacio entre letras */
+.oferta__boton { white-space: nowrap; max-width: 100%; }
+@media (max-width: 480px) { .oferta__boton { padding: 0 18px; letter-spacing: .09em; } }
+@media (max-width: 360px) { .oferta__boton { padding: 0 14px; letter-spacing: .06em; font-size: .76rem; } }
 .oferta__texto + .oferta__boton { margin-top: 12px; }
 @media (min-width: 760px) { .oferta__texto { flex: 1; } }
 .apuntate__grupo-nota { margin: 14px 0 0; font-size: .9rem; }
