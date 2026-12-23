@@ -669,9 +669,10 @@ html:not(.js) .tienda-fotos__ver, .tienda-grupo.abierto .tienda-fotos__ver { dis
 /* «próximamente» con la foto de portada/ de fondo, velada (como la tira «Selección») sobre el color topo */
 .sesion-tarjeta--con-foto .sesion-tarjeta__img, .sesion-tarjeta--con-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .45; filter: saturate(.7); }
 .buscador__nada { margin-top: 28px; color: var(--tierra); }
-.encuentra-avisos { margin-top: clamp(32px, 5vw, 56px); padding-top: 22px; border-top: 1px solid var(--linea); }
+.encuentra-avisos { margin-top: clamp(32px, 5vw, 56px); }
 .encuentra-avisos__subida { margin-bottom: .6em; }
-.encuentra-avisos__subida strong { font-weight: 500; }
+.encuentra-avisos__subida { color: var(--tierra); font-size: .95rem; }
+.encuentra-avisos__subida strong { font-weight: 400; }
 .encuentra-avisos__subida span { color: var(--mar); }
 .encuentra-avisos__legal { font-size: .82rem; color: var(--gris); max-width: 70ch; }
 @media (min-width: 1000px) { .encuentra-avisos__legal { max-width: none; } }   /* en ordenador aprovecha todo el ancho */
@@ -842,7 +843,7 @@ html:not(.js) .tienda-fotos__ver, .tienda-grupo.abierto .tienda-fotos__ver { dis
 .apuntate__bandera { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 1.4rem; line-height: 1; pointer-events: none; }
 
 /* Encuentra: precios plegados (se abren al tocar «Precios») */
-.precios-encuentra__plegable > summary { list-style: none; display: flex; align-items: baseline; gap: 14px; cursor: pointer; padding: 14px 0; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+.precios-encuentra__plegable > summary { list-style: none; display: flex; align-items: baseline; gap: 14px; cursor: pointer; padding: 14px 0; border-bottom: 1px solid var(--linea); }
 .precios-encuentra__plegable > summary::-webkit-details-marker { display: none; }
 .precios-encuentra__plegable > summary h2 { margin: 0; }
 .precios-encuentra__desde { color: var(--tierra); font: 400 .95rem var(--sans); }
@@ -872,12 +873,13 @@ html:not(.js) .tienda-fotos__ver, .tienda-grupo.abierto .tienda-fotos__ver { dis
 .formulario label.falta input, .formulario label.falta select { border-color: #B4432B; border-bottom-width: 2px; background: #FBEDE7; }
 .apuntate__falta { margin: 0; padding: 10px 14px; border-left: 3px solid #B4432B; background: #FBEDE7; color: #8E3320; font-size: .92rem; }
 /* Encuentra: reserva la próxima clase y grupos */
-.ofertas { display: grid; gap: 14px; margin-top: 22px; }
+.ofertas { display: grid; gap: 16px; margin-top: clamp(28px, 4vw, 40px); }
 @media (min-width: 760px) { .ofertas { grid-template-columns: 1fr 1fr; } }
-.oferta { padding: 18px 20px; background: var(--arena-2); border-radius: var(--radio, 4px); display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
-.oferta--reserva { border: 1.5px solid var(--mar, #2F6B66); background: var(--arena, #F6F1E8); }
-.oferta__titulo { margin: 0; font-weight: 500; font-size: 1.05rem; }
-.oferta__texto { margin: 0; }
-.oferta__boton { margin-top: 4px; }
+.oferta { padding: clamp(24px, 3vw, 34px); background: var(--arena-2); border-radius: var(--radio, 4px); display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.oferta__titulo { margin: 0; font: 300 clamp(1.3rem, 2.2vw, 1.55rem)/1.2 var(--serif); }
+.oferta__texto { margin: 0; color: var(--tierra); }
+.oferta__boton { margin-top: auto; padding-top: 0; }
+.oferta__texto + .oferta__boton { margin-top: 12px; }
+@media (min-width: 760px) { .oferta__texto { flex: 1; } }
 .apuntate__grupo-nota { margin: 14px 0 0; font-size: .9rem; }
 .apuntate__grupo-nota a { color: var(--mar, #2F6B66); }
