@@ -724,16 +724,25 @@ html:not(.js) .tienda-fotos__ver, .tienda-grupo.abierto .tienda-fotos__ver { dis
 /* el código se pide sobre la foto al pasar el ratón o al tocar la tarjeta */
 .sesion-tarjeta--privada { cursor: pointer; }
 .sesion-tarjeta .codigo--tarjeta { position: absolute; inset: 0; z-index: 2; margin: 0; max-width: none; border-radius: 0; display: flex; flex-direction: column; justify-content: flex-end;
-  background: linear-gradient(180deg, rgba(40,30,22,0) 20%, rgba(40,30,22,.6) 100%); color: #fff; padding: clamp(16px, 4vw, 24px); opacity: 0; visibility: hidden; transition: opacity .2s; }
+  background: linear-gradient(180deg, rgba(40,30,22,0) 35%, rgba(40,30,22,.35) 100%); color: #fff; padding: clamp(14px, 3.5vw, 20px); opacity: 0; visibility: hidden; transition: opacity .25s; }
 .sesion-tarjeta--privada:hover .codigo--tarjeta, .sesion-tarjeta--privada:focus-within .codigo--tarjeta, .sesion-tarjeta--privada.abierta .codigo--tarjeta { opacity: 1; visibility: visible; }
 .sesion-tarjeta--privada:hover .sesion-tarjeta__texto, .sesion-tarjeta--privada:focus-within .sesion-tarjeta__texto, .sesion-tarjeta--privada.abierta .sesion-tarjeta__texto { visibility: hidden; }
-.sesion-tarjeta .codigo--tarjeta .codigo__bocadillo { background: rgba(246,241,232,.96); color: var(--tinta); border-radius: var(--radio); padding: 14px 16px; }
-.sesion-tarjeta .codigo--tarjeta .codigo__etiqueta { font-size: .98rem; margin-bottom: 8px; }
-.sesion-tarjeta .codigo--tarjeta .codigo__fila { gap: 8px; }
-.sesion-tarjeta .codigo--tarjeta .codigo__campo { flex: 1 1 120px; min-height: 44px; background: #fff; }
-.sesion-tarjeta .codigo--tarjeta .boton { min-height: 44px; }
+/* la foto se acerca un poco mientras sale el recuadro del código (lo pidió la usuaria) */
+.sesion-tarjeta--privada .sesion-tarjeta__img { transition: transform .7s ease; }
+.sesion-tarjeta--privada:hover .sesion-tarjeta__img, .sesion-tarjeta--privada:focus-within .sesion-tarjeta__img, .sesion-tarjeta--privada.abierta .sesion-tarjeta__img { transform: scale(1.06); }
+@media (prefers-reduced-motion: reduce) { .sesion-tarjeta--privada .sesion-tarjeta__img { transition: none; transform: none !important; } }
+/* recuadro translúcido: la pregunta va dentro del campo y «Abrir →» en la misma línea */
+.sesion-tarjeta .codigo--tarjeta .codigo__bocadillo { background: rgba(246,241,232,.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,.45); border-radius: var(--radio); padding: 6px 6px 6px 14px; color: var(--tinta); }
+.sesion-tarjeta .codigo--tarjeta .codigo__etiqueta { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sesion-tarjeta .codigo--tarjeta .codigo__fila { flex-wrap: nowrap; align-items: center; gap: 8px; }
+.sesion-tarjeta .codigo--tarjeta .codigo__campo { flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 0; border: 0; border-bottom: 1px solid rgba(43,38,34,.35); border-radius: 0; background: transparent; font-size: .95rem; }
+.sesion-tarjeta .codigo--tarjeta .codigo__campo:focus { outline: 0; border-bottom-color: var(--mar); }
+.sesion-tarjeta .codigo--tarjeta .codigo__campo::placeholder { color: var(--tinta); opacity: .85; }
+.sesion-tarjeta .codigo--tarjeta .codigo__abrir { flex: none; border: 0; background: transparent; color: var(--mar); font: 500 .78rem var(--sans); letter-spacing: .14em; text-transform: uppercase; padding: 10px 8px; min-height: 40px; cursor: pointer; }
+.sesion-tarjeta .codigo--tarjeta .codigo__abrir:hover { color: var(--mar-oscuro); }
 .codigo__campo::placeholder { text-transform: none; letter-spacing: 0; color: var(--gris); }
-.sesion-tarjeta .codigo--tarjeta .codigo__error { color: #a3402c; margin: 8px 0 0; font-size: .88rem; }
+.sesion-tarjeta .codigo--tarjeta .codigo__error { color: #a3402c; margin: 6px 0 2px; font-size: .85rem; }
 .sesion-pagina__muestra { margin: 4px 0 22px; color: var(--tierra); max-width: 60ch; }
 /* Encuentra: precios en tarjetas (2 en móvil, 4 en ordenador), la galería completa destacada en --mar */
 .precios-encuentra { padding: clamp(28px, 5vw, 56px) 0 0; }
