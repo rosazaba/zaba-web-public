@@ -931,3 +931,6 @@ html:not(.js) .tienda-fotos__ver, .tienda-grupo.abierto .tienda-fotos__ver { dis
 @media (min-width: 760px) { .oferta__texto { flex: 1; } }
 .apuntate__grupo-nota { margin: 14px 0 0; font-size: .9rem; }
 .apuntate__grupo-nota a { color: var(--mar, #2F6B66); }
+
+/* «Todos los precios son por persona», encima de los precios de Encuentra y de cada galería */
+.precios-por-persona { margin: 4px 0 14px; font: 400 .85rem var(--sans); color: var(--gris); }
