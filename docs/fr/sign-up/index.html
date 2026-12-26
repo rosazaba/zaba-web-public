@@ -84,7 +84,8 @@
         <label class="ancho-total">Vous êtes combien ?<select name="personas" required data-personas>
           <option value="">Choisis…</option>
           <option value="1">Juste moi</option>
-<option value="2">2 personnes</option><option value="3">3 personnes</option><option value="4">4 personnes</option><option value="5">5 personnes</option><option value="6">6 personnes</option><option value="7">7 personnes</option><option value="8">8 personnes</option>        </select></label>
+<option value="2">2 personnes</option><option value="3">3 personnes</option><option value="4">4 personnes</option>          <option value="5">5 ou plus</option>
+        </select></label>
         <label class="ancho-total">Prénom et nom<input name="nombre" required autocomplete="name"></label>
         <label>Ton WhatsApp (avec l&#39;indicatif)<span class="apuntate__tel"><input name="telefono" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+44 …"><span class="apuntate__bandera" data-bandera aria-hidden="true"></span></span></label>
         <label class="ancho-total">École de surf ou hébergement<input name="escuela" required></label>
@@ -115,9 +116,10 @@
           </div>
           <div data-solo="grupo" hidden>
           <p class="apuntate__grupo">En groupe</p>
-          <small class="apuntate__nota">Galerie complète pour tout le groupe : min. 40 photos à 2, 60 à 3, etc. Un seul formulaire pour tout le groupe.</small>
+          <small class="apuntate__nota">Galerie complète pour tout le groupe : min. 40 photos à 2, 60 à 3 et 80 à 4. Un seul formulaire pour tout le groupe.</small>
           <label class="casilla"><input type="radio" name="interes" value="Pack amigos (35 €/persona reserva / 45 € después)" data-grupo data-para="2"> <span>Pack amis (2 personnes) · <b>35 €</b> par personne en réservant (70 € au total) · 45 € après</span></label>
-          <label class="casilla"><input type="radio" name="interes" value="Pack grupo (30 €/persona reserva / 40 € después)" data-grupo data-para="3+"> <span>Pack groupe (3 ou plus) · <b>30 €</b> par personne en réservant · 40 € après</span></label>
+          <label class="casilla"><input type="radio" name="interes" value="Pack grupo (30 €/persona reserva / 40 € después)" data-grupo data-para="3-4"> <span>Pack groupe (3 ou 4 personnes) · <b>30 €</b> par personne en réservant · 40 € après</span></label>
+          <small class="apuntate__nota" data-grupo-grande hidden>Pour les groupes de 5 ou plus, je t&#39;envoie le prix sur WhatsApp.</small>
           <label data-companeros hidden>Avec qui viens-tu ? (prénoms)<input type="text" name="companeros" autocomplete="off"></label>
           </div>
           <label class="casilla"><input type="radio" name="interes" value="Se lo piensa"> <span>Ça m&#39;intéresse, mais je vais y réfléchir</span></label>
@@ -155,6 +157,6 @@
 </footer>
 
 
-<script src="../../assets/web.js?v=db7a2b33" defer></script>
+<script src="../../assets/web.js?v=9174e87d" defer></script>
 </body>
 </html>

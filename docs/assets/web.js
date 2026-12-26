@@ -502,10 +502,12 @@
     if (n) tipo = n > 1 ? "grupo" : "individual";
     [].forEach.call(f.querySelectorAll("[data-solo]"), function (b) { b.hidden = b.getAttribute("data-solo") !== tipo; });
     [].forEach.call(f.querySelectorAll("[data-para]"), function (r) {
-      var para = r.getAttribute("data-para"), ok = !n || (para === "2" ? n === 2 : n >= 3);
+      var para = r.getAttribute("data-para"), ok = !n || (para === "2" ? n === 2 : n >= 3 && n <= 4);
       r.closest("label").hidden = !ok;
       if (!ok && r.checked) r.checked = false;
     });
+    var gg = f.querySelector("[data-grupo-grande]");
+    if (gg) gg.hidden = !(n >= 5);
     var cmp = f.querySelector("[data-companeros]");
     if (cmp) cmp.hidden = !(n > 1);
   }
