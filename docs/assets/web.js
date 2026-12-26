@@ -492,13 +492,29 @@
   // Primera pregunta, el idioma: si tiene versión de la web, la página pasa a ese idioma (?idioma= lo deja elegido)
   var idioma = f.elements.idioma, CODIGO = {"Inglés": "en", "Español": "es", "Francés": "fr", "Alemán": "de"};
   var elegido = new URLSearchParams(location.search).get("idioma");
-  // ?tipo=grupo (QR de la hoja de grupos, botón de grupos en Encuentra): solo los packs de grupo; sin él, solo los individuales
-  var tipo = new URLSearchParams(location.search).get("tipo") === "grupo" ? "grupo" : "individual";
-  [].forEach.call(f.querySelectorAll("[data-solo]"), function (b) { b.hidden = b.getAttribute("data-solo") !== tipo; });
+  // ¿Cuántos sois?: 1 → opciones individuales; 2 → Pack amigos; 3 o más → Pack grupo. ?personas= la deja elegida
+  // (al cambiar de idioma); ?tipo=grupo (botón de grupos en Encuentra) la deja sin elegir y enseña los packs de grupo
+  var personas = f.elements.personas, param = new URLSearchParams(location.search);
+  var tipo = param.get("tipo") === "grupo" ? "grupo" : "individual";
+  if (param.get("personas") && [].some.call(personas.options, function (o) { return o.value === param.get("personas"); })) personas.value = param.get("personas");
+  function verPersonas() {
+    var n = parseInt(personas.value, 10);
+    if (n) tipo = n > 1 ? "grupo" : "individual";
+    [].forEach.call(f.querySelectorAll("[data-solo]"), function (b) { b.hidden = b.getAttribute("data-solo") !== tipo; });
+    [].forEach.call(f.querySelectorAll("[data-para]"), function (r) {
+      var para = r.getAttribute("data-para"), ok = !n || (para === "2" ? n === 2 : n >= 3);
+      r.closest("label").hidden = !ok;
+      if (!ok && r.checked) r.checked = false;
+    });
+    var cmp = f.querySelector("[data-companeros]");
+    if (cmp) cmp.hidden = !(n > 1);
+  }
+  personas.addEventListener("change", verPersonas);
+  verPersonas();
   if (elegido && [].some.call(idioma.options, function (o) { return o.value === elegido; })) idioma.value = elegido;
   idioma.addEventListener("change", function () {
     var c = CODIGO[idioma.value], destino = c && idioma.getAttribute("data-url-" + c);
-    if (c && c !== document.documentElement.lang && destino) location.href = destino + "?idioma=" + encodeURIComponent(idioma.value) + (tipo === "grupo" ? "&tipo=grupo" : "");
+    if (c && c !== document.documentElement.lang && destino) location.href = destino + "?idioma=" + encodeURIComponent(idioma.value) + (personas.value ? "&personas=" + personas.value : (tipo === "grupo" ? "&tipo=grupo" : ""));
   });
   // Prefijo del móvil → bandera al lado
   var PREFIJOS = {"34":"ES","44":"GB","353":"IE","61":"AU","64":"NZ","1":"US","49":"DE","43":"AT","33":"FR","39":"IT","351":"PT","55":"BR",
@@ -540,12 +556,6 @@
     aviso.hidden = !lista.length;
     aviso.textContent = lista.length ? f.dataset.falta + " " + lista.map(etiqueta).join(" · ") : "";
   }
-  // Pack amigos o grupo: pregunta con quién viene
-  var companeros = f.querySelector("[data-companeros]");
-  if (companeros) f.addEventListener("change", function () {
-    var i = f.querySelector("input[name=interes]:checked");
-    companeros.hidden = !(i && i.hasAttribute("data-grupo"));
-  });
   f.addEventListener("input", function () { if (!aviso.hidden) marcar(faltan()); });
   f.addEventListener("change", function () { if (!aviso.hidden) marcar(faltan()); });
   f.addEventListener("submit", function (e) {
@@ -569,7 +579,8 @@
     lineas.push("Pago preferido: " + v("pago"));
     var interes = f.querySelector("input[name=interes]:checked");
     lineas.push("Interés: " + (interes ? interes.value : ""));
-    if (interes && interes.hasAttribute("data-grupo")) lineas.push("Viene con: " + v("companeros"));
+    if (parseInt(v("personas"), 10) > 1) lineas.push("Viene con: " + v("companeros"));
+    lineas.push("Personas: " + v("personas"));
     lineas.push("", f.dataset.foto);
     // WhatsApp en otra pestaña; si el móvil la bloquea, en esta misma
     var enlace = "https://wa.me/" + f.dataset.whatsapp + "?text=" + encodeURIComponent(lineas.join("\n"));

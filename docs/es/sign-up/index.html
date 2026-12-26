@@ -23,7 +23,7 @@
 <link rel="icon" href="../../img/logo/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="../../img/logo/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="../../img/logo/apple-touch-icon.png">
-<link rel="stylesheet" href="../../assets/estilos.css?v=48e3a2da">
+<link rel="stylesheet" href="../../assets/estilos.css?v=9927fe98">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://rosazaba.com/#negocio", "name": "Zaba", "description": "Zaba — fotografía de surf y buceo. Portfolio, sesiones de fotos de surf y buceo, y copias impresas.", "url": "https://rosazaba.com/es/", "knowsLanguage": ["en", "es", "fr", "de"], "logo": "https://rosazaba.com/img/logo/logo.svg", "telephone": "+34619811240", "sameAs": ["https://www.instagram.com/rosazabafoto/"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Servicios", "item": "https://rosazaba.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Apúntate", "item": "https://rosazaba.com/es/sign-up/"}]}]}</script>
 </head>
 <body class="pagina-apuntate">
@@ -81,6 +81,10 @@
             data-saludo="¡Hola Rosa! Me apunto a las fotos de surf 🏄" data-foto="📸 Te mando una foto mía para que me reconozcas" data-gracias="¡Gracias! Si no se ha abierto WhatsApp, vuelve a tocar el botón.">
         <label class="ancho-total apuntate__idioma">Idioma<select name="idioma" translate="no" data-idioma data-url-en="../../sign-up/" data-url-es="../../es/sign-up/" data-url-fr="../../fr/sign-up/" data-url-de="../../de/sign-up/">
 <option value="Inglés">English</option><option value="Español" selected>Español</option><option value="Francés">Français</option><option value="Alemán">Deutsch</option><option value="Italiano">Italiano</option><option value="Portugués">Português</option><option value="Otro">Otro</option>        </select></label>
+        <label class="ancho-total">¿Cuántos sois?<select name="personas" required data-personas>
+          <option value="">Elige…</option>
+          <option value="1">Solo yo</option>
+<option value="2">2 personas</option><option value="3">3 personas</option><option value="4">4 personas</option><option value="5">5 personas</option><option value="6">6 personas</option><option value="7">7 personas</option><option value="8">8 personas</option>        </select></label>
         <label class="ancho-total">Nombre y apellido<input name="nombre" required autocomplete="name"></label>
         <label>Tu WhatsApp (con prefijo)<span class="apuntate__tel"><input name="telefono" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+44 …"><span class="apuntate__bandera" data-bandera aria-hidden="true"></span></span></label>
         <label class="ancho-total">Escuela de surf o alojamiento<input name="escuela" required></label>
@@ -112,9 +116,9 @@
           </div>
           <div data-solo="grupo" hidden>
           <p class="apuntate__grupo">En grupo</p>
-          <small class="apuntate__nota">Galería completa para cada persona · mín. 20 fotos por persona. Cada uno rellena su formulario.</small>
-          <label class="casilla"><input type="radio" name="interes" value="Pack amigos (70 € reserva / 90 € después)" data-grupo> <span>Pack amigos (2 personas) · <b>70 €</b> con reserva · 90 € después</span></label>
-          <label class="casilla"><input type="radio" name="interes" value="Pack grupo (30 €/persona reserva / 40 € después)" data-grupo> <span>Pack grupo (3 o más) · <b>30 €</b> por persona con reserva · 40 € después</span></label>
+          <small class="apuntate__nota">Galería completa para cada persona · mín. 20 fotos por persona. Un solo formulario para todo el grupo.</small>
+          <label class="casilla"><input type="radio" name="interes" value="Pack amigos (70 € reserva / 90 € después)" data-grupo data-para="2"> <span>Pack amigos (2 personas) · <b>70 €</b> con reserva · 90 € después</span></label>
+          <label class="casilla"><input type="radio" name="interes" value="Pack grupo (30 €/persona reserva / 40 € después)" data-grupo data-para="3+"> <span>Pack grupo (3 o más) · <b>30 €</b> por persona con reserva · 40 € después</span></label>
           <label data-companeros hidden>¿Con quién vienes? (nombres)<input type="text" name="companeros" autocomplete="off"></label>
           </div>
           <label class="casilla"><input type="radio" name="interes" value="Se lo piensa"> <span>Me interesa, pero me lo pienso</span></label>
@@ -152,6 +156,6 @@
 </footer>
 
 
-<script src="../../assets/web.js?v=9cab5f4c" defer></script>
+<script src="../../assets/web.js?v=db7a2b33" defer></script>
 </body>
 </html>

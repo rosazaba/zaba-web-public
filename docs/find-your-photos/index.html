@@ -22,7 +22,7 @@
 <link rel="icon" href="../img/logo/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="../img/logo/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="../img/logo/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/estilos.css?v=48e3a2da">
+<link rel="stylesheet" href="../assets/estilos.css?v=9927fe98">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://rosazaba.com/#negocio", "name": "Zaba", "description": "Zaba — surf and diving photography. Portfolio, surf and underwater photo sessions, and prints.", "url": "https://rosazaba.com/", "knowsLanguage": ["en", "es", "fr", "de"], "image": "https://rosazaba.com/img/compartir.jpg", "logo": "https://rosazaba.com/img/logo/logo.svg", "telephone": "+34619811240", "sameAs": ["https://www.instagram.com/rosazabafoto/"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "My services", "item": "https://rosazaba.com/"}, {"@type": "ListItem", "position": 2, "name": "Find your photos", "item": "https://rosazaba.com/find-your-photos/"}]}]}</script>
 </head>
 <body class="pagina-encuentra">
@@ -279,19 +279,39 @@ transfer or cash</li><li><span>5</span>Your photos within 24/48 hours, in full r
   <div class="ancho">
     <details class="precios-encuentra__plegable">
     <summary><h2>Prices</h2><span class="precios-encuentra__ver"><span class="precios-encuentra__ver-abrir">See prices</span><span class="precios-encuentra__ver-cerrar">Hide</span><span class="precios-encuentra__flecha" aria-hidden="true"></span></span></summary>
-    <p class="precios-por-persona">All prices are per person.</p>
-    <div class="precios-encuentra__grupos">
-      <div class="precios-grupo precios-grupo--anticipada">
-        <h3 class="precios-grupo__titulo">Advance booking</h3>
-        <ul class="precios-encuentra__lista">
-          <li class="precio-tarjeta precio-tarjeta--anticipada"><span class="precio-tarjeta__marca">Best price</span><span class="precio-tarjeta__nombre">Full gallery</span><span class="precio-tarjeta__precio">40 €</span><span class="precio-tarjeta__detalle">min. 20 photos · Save €10</span></li>
-        </ul>
+    <div data-pestanas>
+    <div class="fichas precios-encuentra__pestanas" role="tablist"><button type="button" class="ficha" role="tab" aria-selected="true" data-pestana="individual">Individual</button><button type="button" class="ficha" role="tab" aria-selected="false" data-pestana="grupo">Groups</button></div>
+    <div data-panel="individual">
+      <p class="precios-por-persona">All prices are per person.</p>
+      <div class="precios-encuentra__grupos">
+        <div class="precios-grupo precios-grupo--anticipada">
+          <h3 class="precios-grupo__titulo">Advance booking</h3>
+          <ul class="precios-encuentra__lista">
+            <li class="precio-tarjeta precio-tarjeta--anticipada"><span class="precio-tarjeta__marca">Best price</span><span class="precio-tarjeta__nombre">Full gallery</span><span class="precio-tarjeta__precio">40 €</span><span class="precio-tarjeta__detalle">min. 20 photos · Save €10</span></li>
+          </ul>
+        </div>
+        <div class="precios-grupo">
+          <h3 class="precios-grupo__titulo">See your photos first, then choose</h3>
+          <ul class="precios-encuentra__lista">
+<li class="precio-tarjeta"><span class="precio-tarjeta__nombre">Full gallery</span><span class="precio-tarjeta__precio">50 €</span><span class="precio-tarjeta__detalle">min. 20 photos</span></li><li class="precio-tarjeta"><span class="precio-tarjeta__nombre">15-photo pack</span><span class="precio-tarjeta__precio">35 €</span><span class="precio-tarjeta__detalle">€2.30 per photo</span></li><li class="precio-tarjeta"><span class="precio-tarjeta__nombre">5-photo pack</span><span class="precio-tarjeta__precio">25 €</span><span class="precio-tarjeta__detalle">€5 per photo</span></li><li class="precio-tarjeta"><span class="precio-tarjeta__nombre">1 photo</span><span class="precio-tarjeta__precio">12 €</span></li>          </ul>
+        </div>
       </div>
-      <div class="precios-grupo">
-        <h3 class="precios-grupo__titulo">See your photos first, then choose</h3>
-        <ul class="precios-encuentra__lista">
-<li class="precio-tarjeta"><span class="precio-tarjeta__nombre">Full gallery</span><span class="precio-tarjeta__precio">50 €</span><span class="precio-tarjeta__detalle">min. 20 photos</span></li><li class="precio-tarjeta"><span class="precio-tarjeta__nombre">15-photo pack</span><span class="precio-tarjeta__precio">35 €</span><span class="precio-tarjeta__detalle">€2.30 per photo</span></li><li class="precio-tarjeta"><span class="precio-tarjeta__nombre">5-photo pack</span><span class="precio-tarjeta__precio">25 €</span><span class="precio-tarjeta__detalle">€5 per photo</span></li><li class="precio-tarjeta"><span class="precio-tarjeta__nombre">1 photo</span><span class="precio-tarjeta__precio">12 €</span></li>        </ul>
+    </div>
+    <div data-panel="grupo">
+      <p class="precios-por-persona">A full gallery for each person · min. 20 photos per person</p>
+      <div class="precios-encuentra__grupos precios-encuentra__grupos--grupo">
+        <div class="precios-grupo precios-grupo--anticipada">
+          <h3 class="precios-grupo__titulo">Advance booking</h3>
+          <ul class="precios-encuentra__lista">
+<li class="precio-tarjeta precio-tarjeta--mar"><span class="precio-tarjeta__nombre">Friends pack (2 people)</span><span class="precio-tarjeta__precio">70 €</span><span class="precio-tarjeta__detalle">€35 per person</span></li><li class="precio-tarjeta precio-tarjeta--mar"><span class="precio-tarjeta__nombre">Group pack (3 or more)</span><span class="precio-tarjeta__precio">30 €</span><span class="precio-tarjeta__detalle">per person</span></li>          </ul>
+        </div>
+        <div class="precios-grupo">
+          <h3 class="precios-grupo__titulo">See your photos first, then choose</h3>
+          <ul class="precios-encuentra__lista">
+<li class="precio-tarjeta"><span class="precio-tarjeta__nombre">Friends pack (2 people)</span><span class="precio-tarjeta__precio">90 €</span><span class="precio-tarjeta__detalle">€45 per person</span></li><li class="precio-tarjeta"><span class="precio-tarjeta__nombre">Group pack (3 or more)</span><span class="precio-tarjeta__precio">40 €</span><span class="precio-tarjeta__detalle">per person</span></li>          </ul>
+        </div>
       </div>
+    </div>
     </div>
     <div class="precios-encuentra__apuntate"><p>For both options, sign up before your lessons so I know who you are. It&#39;s free and doesn&#39;t commit you to anything.</p><a class="boton boton--linea" href="../sign-up/">Sign up</a></div>
     </details>
@@ -332,6 +352,6 @@ transfer or cash</li><li><span>5</span>Your photos within 24/48 hours, in full r
   <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.2.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
 </a>
 
-<script src="../assets/web.js?v=9cab5f4c" defer></script>
+<script src="../assets/web.js?v=db7a2b33" defer></script>
 </body>
 </html>
