@@ -950,3 +950,38 @@ html:not(.js) .tienda-fotos__ver, .tienda-grupo.abierto .tienda-fotos__ver { dis
   .precios-encuentra__lista { align-items: stretch; }
   .precio-tarjeta { justify-content: flex-end; }
 }
+
+/* Apúntate: bloques numerados y campos en caja, para que se vea bien cada pregunta */
+.apuntate__leyenda { margin: 0; font-size: .9rem; color: var(--tierra); text-align: right; }
+.apuntate__bloque { border: 0; margin: 0; padding: 22px 20px 24px; background: var(--papel); border-radius: var(--radio); display: grid; gap: 18px; min-width: 0; }
+@media (min-width: 640px) { .apuntate__bloque { grid-template-columns: 1fr 1fr; padding: 28px 30px 30px; } }
+.apuntate__bloque > legend { float: left; width: 100%; grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; margin: 0 0 4px; padding: 0; font: 400 1.35rem/1.25 var(--sans); letter-spacing: 0; text-transform: none; color: var(--tinta); }
+.apuntate__bloque > legend + * { clear: left; }
+.apuntate__num { flex: none; display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--mar); color: #fff; font: 500 .95rem/1 var(--sans); }
+.apuntate .formulario label:not(.casilla) { font: 500 .95rem/1.35 var(--sans); letter-spacing: 0; text-transform: none; color: var(--tinta); }
+.apuntate .formulario--fresco input:not([type=checkbox]):not([type=radio]), .apuntate .formulario--fresco select { border: 1.5px solid var(--topo); border-radius: var(--radio); background: #fff; padding: 12px 14px; min-height: 48px; }
+.apuntate .formulario--fresco :focus { border-color: var(--mar); box-shadow: 0 0 0 3px rgba(62,124,120,.18); }
+.apuntate .formulario label.falta input, .apuntate .formulario label.falta select { border-color: #B4432B; border-width: 2px; background: #FBEDE7; }
+.req { color: #B4432B; font-weight: 500; }
+.apuntate__bloque .apuntate__permisos { grid-column: 1 / -1; }
+.apuntate__bloque .apuntate__permisos legend { margin-bottom: 4px; }
+.apuntate__interes > legend { margin-bottom: 0; }
+.apuntate__etq { display: block; }
+.apuntate__opc { display: block; margin-top: 2px; font-size: .85rem; color: var(--tierra); }
+.apuntate__interes { grid-template-columns: 1fr !important; }
+.apuntate__interes [data-solo] { display: grid; gap: 12px; }
+.apuntate__interes [data-solo][hidden] { display: none; }
+.apuntate .formulario--fresco label.falta input:not([type=checkbox]):not([type=radio]), .apuntate .formulario--fresco label.falta select { border-color: #B4432B; border-width: 2px; background: #FBEDE7; }
+.apuntate .formulario label.falta .apuntate__etq { color: #B4432B; }
+/* Apúntate: sin tarjeta, bloques separados por una línea fina */
+.apuntate .tarjeta-form { background: none; padding: 0; }
+.apuntate .formulario { gap: 0; }
+.apuntate__leyenda { margin-bottom: 4px; }
+.apuntate__bloque { background: none; border-radius: 0; padding: 30px 0 32px; border-top: 1px solid var(--linea); gap: 20px; }
+@media (min-width: 640px) { .apuntate__bloque { padding: 36px 0 38px; } }
+.apuntate__bloque > legend { font-size: 1.25rem; margin-bottom: 6px; }
+.apuntate__num { width: 28px; height: 28px; background: none; border: 1.5px solid var(--mar); color: var(--mar); font-size: .85rem; }
+.apuntate .formulario--fresco input:not([type=checkbox]):not([type=radio]), .apuntate .formulario--fresco select { border: 1px solid #D8CCB8; background: #fff; }
+.apuntate .formulario > .boton { margin-top: 8px; }
+.apuntate .formulario > p, .apuntate .formulario > .boton { margin-top: 14px; }
+.apuntate__reserva { background: #fff; }

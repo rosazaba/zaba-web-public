@@ -543,7 +543,9 @@
   var aviso = f.querySelector("[data-falta-aviso]");
   function etiqueta(campo) {
     var l = campo.closest("label");
-    return l ? l.firstChild.textContent.trim() : campo.name;
+    if (!l) return campo.name;
+    var e = l.querySelector(".apuntate__etq");
+    return (e ? e.textContent.replace("*", "") : l.firstChild.textContent).trim();
   }
   function vacio(campo) {
     if (campo.name === "telefono") return campo.value.replace(/\D/g, "").length < 8;   // el prefijo solo no vale

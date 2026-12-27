@@ -19,11 +19,12 @@
 <meta property="og:title" content="Melde dich an und bekomm deine Surffotos — Zaba">
 <meta property="og:description" content="Melde dich vor deinem Surfkurs auf Fuerteventura an und bekomm deine private Fotogalerie mit Code.">
 <meta property="og:url" content="https://rosazaba.com/de/sign-up/">
-<meta property="og:image" content="https://rosazaba.com/img/compartir.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://rosazaba.com/img/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../img/logo/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="../../img/logo/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="../../img/logo/apple-touch-icon.png">
-<link rel="stylesheet" href="../../assets/estilos.css?v=a271fb4a">
+<link rel="stylesheet" href="../../assets/estilos.css?v=665dc2ed">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://rosazaba.com/#negocio", "name": "Zaba", "description": "Zaba – Surf- und Tauchfotografie. Portfolio, Surf- und Unterwasser-Fotosessions und Prints.", "url": "https://rosazaba.com/de/", "knowsLanguage": ["en", "es", "fr", "de"], "logo": "https://rosazaba.com/img/logo/logo.svg", "telephone": "+34619811240", "sameAs": ["https://www.instagram.com/rosazabafoto/"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Meine Leistungen", "item": "https://rosazaba.com/de/"}, {"@type": "ListItem", "position": 2, "name": "Anmeldung", "item": "https://rosazaba.com/de/sign-up/"}]}]}</script>
 </head>
 <body class="pagina-apuntate">
@@ -79,18 +80,18 @@
     <div class="tarjeta-form">
       <form class="formulario formulario--fresco" novalidate data-apuntate data-falta="Bitte noch ausfüllen:" data-whatsapp="34619811240"
             data-saludo="Hallo Rosa! Ich melde mich für die Surffotos an 🏄" data-foto="📸 Ich schicke dir ein Foto von mir, damit du mich erkennst" data-gracias="Danke! Falls sich WhatsApp nicht geöffnet hat, tipp noch einmal auf den Button.">
+        <p class="apuntate__leyenda ancho-total"><span class="req" aria-hidden="true">*</span> Pflichtfeld</p>
+        <fieldset class="apuntate__bloque ancho-total">
+        <legend><span class="apuntate__num">1</span>Über dich</legend>
         <label class="ancho-total apuntate__idioma">Sprache<select name="idioma" translate="no" data-idioma data-url-en="../../sign-up/" data-url-es="../../es/sign-up/" data-url-fr="../../fr/sign-up/" data-url-de="../../de/sign-up/">
 <option value="Inglés">English</option><option value="Español">Español</option><option value="Francés">Français</option><option value="Alemán" selected>Deutsch</option><option value="Italiano">Italiano</option><option value="Portugués">Português</option><option value="Otro">Andere</option>        </select></label>
-        <label class="ancho-total">Wie viele seid ihr?<select name="personas" required data-personas>
+        <label class="ancho-total"><span class="apuntate__etq">Wie viele seid ihr? <span class="req" aria-hidden="true">*</span></span><select name="personas" required data-personas>
           <option value="">Wähle…</option>
           <option value="1">Nur ich</option>
 <option value="2">2 Personen</option><option value="3">3 Personen</option><option value="4">4 Personen</option>          <option value="5">5 oder mehr</option>
         </select></label>
-        <label class="ancho-total">Vor- und Nachname<input name="nombre" required autocomplete="name"></label>
-        <label>Deine WhatsApp-Nummer (mit Vorwahl)<span class="apuntate__tel"><input name="telefono" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+44 …"><span class="apuntate__bandera" data-bandera aria-hidden="true"></span></span></label>
-        <label class="ancho-total">Surfschule oder Unterkunft<input name="escuela" required></label>
-        <label>Anreise<input name="llegada" type="date"></label>
-        <label>Abreise<input name="salida" type="date"></label>
+        <label class="ancho-total"><span class="apuntate__etq">Vor- und Nachname <span class="req" aria-hidden="true">*</span></span><input name="nombre" required autocomplete="name"></label>
+        <label><span class="apuntate__etq">Deine WhatsApp-Nummer (mit Vorwahl) <span class="req" aria-hidden="true">*</span></span><span class="apuntate__tel"><input name="telefono" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+44 …"><span class="apuntate__bandera" data-bandera aria-hidden="true"></span></span></label>
         <label>E-Mail (optional)<input name="email" type="email" autocomplete="email"></label>
 
         <label class="casilla ancho-total"><input type="checkbox" name="menor" data-menor> <span>Ich bin unter 18</span></label>
@@ -99,9 +100,17 @@
           <label>Name deiner Eltern oder Erziehungsberechtigten<input name="tutor"></label>
           <small class="apuntate__nota">Mit 14 bis 17 kannst du die Erlaubnisse selbst geben. Unter 14 müssen deine Eltern oder Erziehungsberechtigten das Formular von ihrem eigenen Handy ausfüllen und senden.</small>
         </div>
+        </fieldset>
 
-        <fieldset class="apuntate__permisos apuntate__interes ancho-total">
-          <legend>Was interessiert dich? (optional, unverbindlich)</legend>
+        <fieldset class="apuntate__bloque ancho-total">
+        <legend><span class="apuntate__num">2</span>Deine Surfkurse</legend>
+        <label class="ancho-total"><span class="apuntate__etq">Surfschule oder Unterkunft <span class="req" aria-hidden="true">*</span></span><input name="escuela" required></label>
+        <label><span class="apuntate__etq">Anreise <span class="req" aria-hidden="true">*</span></span><input name="llegada" type="date" required></label>
+        <label><span class="apuntate__etq">Abreise <span class="req" aria-hidden="true">*</span></span><input name="salida" type="date" required></label>
+        </fieldset>
+
+        <fieldset class="apuntate__bloque apuntate__interes ancho-total">
+          <legend><span class="apuntate__num">3</span><span>Was interessiert dich?<small class="apuntate__opc">(optional, unverbindlich)</small></span></legend>
           <small class="apuntate__nota">Ich fotografiere dich so oder so, und wenn die Fotos fertig sind, siehst du deine Galerie und wählst die aus, die du willst.</small>
           <div data-solo="individual">
           <div class="apuntate__reserva">
@@ -124,6 +133,8 @@
           </div>
           <label class="casilla"><input type="radio" name="interes" value="Se lo piensa"> <span>Interessiert mich, aber ich überlege noch</span></label>
         </fieldset>
+        <fieldset class="apuntate__bloque ancho-total">
+        <legend><span class="apuntate__num">4</span>Zahlung und Erlaubnisse</legend>
         <label class="ancho-total">Falls du Fotos kaufst: Wie möchtest du lieber zahlen? (optional)<select name="pago">
           <option value="" selected>Wähle…</option>
 <option value="Bizum">Bizum (spanische Bank)</option><option value="Transferencia">Echtzeitüberweisung</option><option value="Efectivo">Bargeld</option>        </select><small class="apuntate__nota">Dieses Formular ist nur dafür da, dass ich weiß, wer Interesse hat, und dich im Wasser erkenne. Du zahlst jetzt nichts.</small></label>
@@ -133,6 +144,7 @@
           <label class="casilla"><input type="checkbox" name="permiso_escuela"> <span>Meine Surfschule darf meine Fotos in ihren sozialen Medien nutzen.</span></label>
           <label class="casilla"><input type="checkbox" name="permiso_portafolio"> <span>Du darfst meine Fotos auf deiner Website und in deinen sozialen Medien zeigen.</span></label>
           <small class="apuntate__nota">Du kannst jede dieser Erlaubnisse jederzeit zurückziehen, wenn du es dir anders überlegst: Schreib mir einfach auf WhatsApp.</small>
+        </fieldset>
         </fieldset>
 
         <p class="apuntate__foto ancho-total">📸 Schick mir danach im selben Chat ein Foto von dir, damit ich dich im Wasser erkenne (optional).</p>
@@ -157,6 +169,6 @@
 </footer>
 
 
-<script src="../../assets/web.js?v=9174e87d" defer></script>
+<script src="../../assets/web.js?v=02760ea7" defer></script>
 </body>
 </html>

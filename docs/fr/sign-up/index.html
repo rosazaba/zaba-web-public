@@ -19,11 +19,12 @@
 <meta property="og:title" content="Inscris-toi et reçois tes photos de surf — Zaba">
 <meta property="og:description" content="Inscris-toi avant ton cours de surf à Fuerteventura et reçois ta galerie photo privée avec un code.">
 <meta property="og:url" content="https://rosazaba.com/fr/sign-up/">
-<meta property="og:image" content="https://rosazaba.com/img/compartir.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://rosazaba.com/img/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../img/logo/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="../../img/logo/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="../../img/logo/apple-touch-icon.png">
-<link rel="stylesheet" href="../../assets/estilos.css?v=a271fb4a">
+<link rel="stylesheet" href="../../assets/estilos.css?v=665dc2ed">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://rosazaba.com/#negocio", "name": "Zaba", "description": "Zaba — photographie de surf et de plongée. Portfolio, séances photo de surf et de plongée, et tirages.", "url": "https://rosazaba.com/fr/", "knowsLanguage": ["en", "es", "fr", "de"], "logo": "https://rosazaba.com/img/logo/logo.svg", "telephone": "+34619811240", "sameAs": ["https://www.instagram.com/rosazabafoto/"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Mes services", "item": "https://rosazaba.com/fr/"}, {"@type": "ListItem", "position": 2, "name": "Inscription", "item": "https://rosazaba.com/fr/sign-up/"}]}]}</script>
 </head>
 <body class="pagina-apuntate">
@@ -79,18 +80,18 @@
     <div class="tarjeta-form">
       <form class="formulario formulario--fresco" novalidate data-apuntate data-falta="Il manque :" data-whatsapp="34619811240"
             data-saludo="Salut Rosa ! Je m&#39;inscris pour les photos de surf 🏄" data-foto="📸 Je t&#39;envoie une photo de moi pour que tu me reconnaisses" data-gracias="Merci ! Si WhatsApp ne s&#39;est pas ouvert, touche à nouveau le bouton.">
+        <p class="apuntate__leyenda ancho-total"><span class="req" aria-hidden="true">*</span> obligatoire</p>
+        <fieldset class="apuntate__bloque ancho-total">
+        <legend><span class="apuntate__num">1</span>À propos de toi</legend>
         <label class="ancho-total apuntate__idioma">Langue<select name="idioma" translate="no" data-idioma data-url-en="../../sign-up/" data-url-es="../../es/sign-up/" data-url-fr="../../fr/sign-up/" data-url-de="../../de/sign-up/">
 <option value="Inglés">English</option><option value="Español">Español</option><option value="Francés" selected>Français</option><option value="Alemán">Deutsch</option><option value="Italiano">Italiano</option><option value="Portugués">Português</option><option value="Otro">Autre</option>        </select></label>
-        <label class="ancho-total">Vous êtes combien ?<select name="personas" required data-personas>
+        <label class="ancho-total"><span class="apuntate__etq">Vous êtes combien ? <span class="req" aria-hidden="true">*</span></span><select name="personas" required data-personas>
           <option value="">Choisis…</option>
           <option value="1">Juste moi</option>
 <option value="2">2 personnes</option><option value="3">3 personnes</option><option value="4">4 personnes</option>          <option value="5">5 ou plus</option>
         </select></label>
-        <label class="ancho-total">Prénom et nom<input name="nombre" required autocomplete="name"></label>
-        <label>Ton WhatsApp (avec l&#39;indicatif)<span class="apuntate__tel"><input name="telefono" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+44 …"><span class="apuntate__bandera" data-bandera aria-hidden="true"></span></span></label>
-        <label class="ancho-total">École de surf ou hébergement<input name="escuela" required></label>
-        <label>Arrivée<input name="llegada" type="date"></label>
-        <label>Départ<input name="salida" type="date"></label>
+        <label class="ancho-total"><span class="apuntate__etq">Prénom et nom <span class="req" aria-hidden="true">*</span></span><input name="nombre" required autocomplete="name"></label>
+        <label><span class="apuntate__etq">Ton WhatsApp (avec l&#39;indicatif) <span class="req" aria-hidden="true">*</span></span><span class="apuntate__tel"><input name="telefono" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+44 …"><span class="apuntate__bandera" data-bandera aria-hidden="true"></span></span></label>
         <label>E-mail (facultatif)<input name="email" type="email" autocomplete="email"></label>
 
         <label class="casilla ancho-total"><input type="checkbox" name="menor" data-menor> <span>J&#39;ai moins de 18 ans</span></label>
@@ -99,9 +100,17 @@
           <label>Nom de ton parent ou tuteur<input name="tutor"></label>
           <small class="apuntate__nota">De 14 à 17 ans, tu peux donner les autorisations toi-même. Si tu as moins de 14 ans, c&#39;est ton parent ou tuteur qui doit remplir et envoyer ce formulaire depuis son téléphone.</small>
         </div>
+        </fieldset>
 
-        <fieldset class="apuntate__permisos apuntate__interes ancho-total">
-          <legend>Qu&#39;est-ce qui t&#39;intéresse ? (facultatif, sans engagement)</legend>
+        <fieldset class="apuntate__bloque ancho-total">
+        <legend><span class="apuntate__num">2</span>Tes cours de surf</legend>
+        <label class="ancho-total"><span class="apuntate__etq">École de surf ou hébergement <span class="req" aria-hidden="true">*</span></span><input name="escuela" required></label>
+        <label><span class="apuntate__etq">Arrivée <span class="req" aria-hidden="true">*</span></span><input name="llegada" type="date" required></label>
+        <label><span class="apuntate__etq">Départ <span class="req" aria-hidden="true">*</span></span><input name="salida" type="date" required></label>
+        </fieldset>
+
+        <fieldset class="apuntate__bloque apuntate__interes ancho-total">
+          <legend><span class="apuntate__num">3</span><span>Qu&#39;est-ce qui t&#39;intéresse ?<small class="apuntate__opc">(facultatif, sans engagement)</small></span></legend>
           <small class="apuntate__nota">Je te prends en photo de toute façon et, quand elles sont prêtes, tu vois ta galerie et tu choisis celles que tu veux.</small>
           <div data-solo="individual">
           <div class="apuntate__reserva">
@@ -124,6 +133,8 @@
           </div>
           <label class="casilla"><input type="radio" name="interes" value="Se lo piensa"> <span>Ça m&#39;intéresse, mais je vais y réfléchir</span></label>
         </fieldset>
+        <fieldset class="apuntate__bloque ancho-total">
+        <legend><span class="apuntate__num">4</span>Paiement et autorisations</legend>
         <label class="ancho-total">Si tu achètes des photos, comment préfères-tu payer ? (facultatif)<select name="pago">
           <option value="" selected>Choisis…</option>
 <option value="Bizum">Bizum (banque espagnole)</option><option value="Transferencia">Virement instantané</option><option value="Efectivo">Espèces</option>        </select><small class="apuntate__nota">Ce formulaire sert juste à savoir qui est intéressé et à te reconnaître dans l&#39;eau. Tu ne paies rien maintenant.</small></label>
@@ -133,6 +144,7 @@
           <label class="casilla"><input type="checkbox" name="permiso_escuela"> <span>Mon école de surf peut utiliser mes photos sur ses réseaux sociaux.</span></label>
           <label class="casilla"><input type="checkbox" name="permiso_portafolio"> <span>Tu peux utiliser mes photos sur ton site et sur tes réseaux sociaux.</span></label>
           <small class="apuntate__nota">Tu peux retirer n&#39;importe laquelle de ces autorisations quand tu veux, si tu changes d&#39;avis : il suffit de m&#39;écrire sur WhatsApp.</small>
+        </fieldset>
         </fieldset>
 
         <p class="apuntate__foto ancho-total">📸 Après l&#39;envoi, envoie-moi une photo de toi dans la même conversation pour que je te reconnaisse dans l&#39;eau (facultatif).</p>
@@ -157,6 +169,6 @@
 </footer>
 
 
-<script src="../../assets/web.js?v=9174e87d" defer></script>
+<script src="../../assets/web.js?v=02760ea7" defer></script>
 </body>
 </html>
