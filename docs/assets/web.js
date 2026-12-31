@@ -479,7 +479,7 @@
 })();
 
 // Apúntate (/sign-up/): el formulario abre WhatsApp con los datos en el orden de las columnas
-// de la hoja de clientes (Escuela, Cliente, Idioma, Llegada, Salida, Teléfono, Email, permisos,
+// de la hoja de clientes (Escuela, Cliente, Idioma, Días de surf, Teléfono, Email, permisos,
 // tutor y pago preferido). Las etiquetas van en español: el mensaje es para Rosa.
 (function () {
   var f = document.querySelector("[data-apuntate]");
@@ -537,12 +537,70 @@
   }
   ponerPrefijo();
   idioma.addEventListener("change", ponerPrefijo);
-  function fecha(v) { return v ? v.split("-").reverse().join("/") : ""; }
+  // Días de surf: calendario de dos meses (lunes primero); cada toque elige o quita un día. Se guardan en «dias» como «28/12, 30/12, 31/12»
+  var cajaDias = f.querySelector("[data-dias]");
+  if (cajaDias) {
+    var campoDias = f.elements.dias, rejilla = cajaDias.querySelector("[data-calendario]"), listaDias = cajaDias.querySelector("[data-dias-lista]");
+    var lang = document.documentElement.lang || "en", hoy = new Date(), elegidos = {};
+    var mesVisto = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+    var nombreMes = new Intl.DateTimeFormat(lang, { month: "long", year: "numeric" });
+    var nombreDia = new Intl.DateTimeFormat(lang, { weekday: "narrow" });
+    var clave = function (d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); };
+    var corto = function (k) { var p = k.split("-"); return p[2] + "/" + p[1]; };
+    function guardar() {
+      var dias = Object.keys(elegidos).sort();
+      campoDias.value = dias.map(corto).join(", ");
+      listaDias.textContent = dias.length ? cajaDias.dataset.elegidos + " " + campoDias.value : cajaDias.dataset.ninguno;
+      f.dispatchEvent(new Event("change"));
+    }
+    function mes(inicio) {
+      var m = document.createElement("div"); m.className = "calendario__mes";
+      var t = document.createElement("p"); t.className = "calendario__titulo"; var nm = nombreMes.format(inicio); t.textContent = nm.charAt(0).toUpperCase() + nm.slice(1); m.appendChild(t);
+      var g = document.createElement("div"); g.className = "calendario__dias";
+      for (var i = 0; i < 7; i++) {   // cabecera L M X J V S D
+        var c = document.createElement("span"); c.className = "calendario__sem"; c.setAttribute("aria-hidden", "true");
+        c.textContent = nombreDia.format(new Date(2024, 0, 1 + i)); g.appendChild(c);
+      }
+      for (var h = (inicio.getDay() + 6) % 7; h > 0; h--) g.appendChild(document.createElement("span"));
+      var ultimo = new Date(inicio.getFullYear(), inicio.getMonth() + 1, 0).getDate();
+      for (var n = 1; n <= ultimo; n++) {
+        var d = new Date(inicio.getFullYear(), inicio.getMonth(), n), k = clave(d);
+        var b = document.createElement("button"); b.type = "button"; b.className = "calendario__dia"; b.textContent = n;
+        b.setAttribute("data-dia", k); b.setAttribute("aria-pressed", elegidos[k] ? "true" : "false");
+        b.setAttribute("aria-label", d.toLocaleDateString(lang, { weekday: "long", day: "numeric", month: "long" }));
+        if (k === clave(hoy)) b.classList.add("calendario__dia--hoy");
+        g.appendChild(b);
+      }
+      m.appendChild(g); return m;
+    }
+    function dibujar() {
+      rejilla.innerHTML = "";
+      var nav = document.createElement("div"); nav.className = "calendario__nav";
+      [["‹", -1], ["›", 1]].forEach(function (x) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "calendario__flecha"; b.textContent = x[0];
+        b.setAttribute("aria-label", x[1] < 0 ? "−1" : "+1"); b.setAttribute("data-mover", x[1]); nav.appendChild(b);
+      });
+      rejilla.appendChild(nav);
+      var meses = document.createElement("div"); meses.className = "calendario__meses";
+      meses.appendChild(mes(mesVisto));
+      meses.appendChild(mes(new Date(mesVisto.getFullYear(), mesVisto.getMonth() + 1, 1)));
+      rejilla.appendChild(meses);
+    }
+    rejilla.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      if (b.hasAttribute("data-mover")) { mesVisto = new Date(mesVisto.getFullYear(), mesVisto.getMonth() + parseInt(b.getAttribute("data-mover"), 10), 1); dibujar(); return; }
+      var k = b.getAttribute("data-dia");
+      if (elegidos[k]) delete elegidos[k]; else elegidos[k] = true;
+      b.setAttribute("aria-pressed", elegidos[k] ? "true" : "false");
+      guardar();
+    });
+    dibujar(); guardar();
+  }
   function si(n) { return f.elements[n].checked ? "Sí" : "No"; }
   // Si falta algo obligatorio: se marca en rojo, se dice qué falta y se va al primero
   var aviso = f.querySelector("[data-falta-aviso]");
   function etiqueta(campo) {
-    var l = campo.closest("label");
+    var l = campo.closest("label, [data-campo]");
     if (!l) return campo.name;
     var e = l.querySelector(".apuntate__etq");
     return (e ? e.textContent.replace("*", "") : l.firstChild.textContent).trim();
@@ -556,7 +614,7 @@
   }
   function marcar(lista) {
     [].forEach.call(f.querySelectorAll(".falta"), function (l) { l.classList.remove("falta"); });
-    lista.forEach(function (c) { var l = c.closest("label"); if (l) l.classList.add("falta"); });
+    lista.forEach(function (c) { var l = c.closest("label, [data-campo]"); if (l) l.classList.add("falta"); });
     aviso.hidden = !lista.length;
     aviso.textContent = lista.length ? f.dataset.falta + " " + lista.map(etiqueta).join(" · ") : "";
   }
@@ -566,14 +624,13 @@
     e.preventDefault();
     var lista = faltan();
     marcar(lista);
-    if (lista.length) { lista[0].scrollIntoView({ behavior: "smooth", block: "center" }); lista[0].focus({ preventScroll: true }); return; }
+    if (lista.length) { var ir = lista[0].type === "hidden" ? lista[0].closest("[data-campo]") : lista[0]; ir.scrollIntoView({ behavior: "smooth", block: "center" }); if (ir === lista[0]) lista[0].focus({ preventScroll: true }); return; }
     var v = function (n) { return f.elements[n].value.trim(); };
     var lineas = [f.dataset.saludo, "",
       "Escuela / lugar: " + v("escuela"),
       "Cliente: " + v("nombre"),
       "Idioma: " + v("idioma"),
-      "Llegada: " + fecha(v("llegada")),
-      "Salida: " + fecha(v("salida")),
+      "Días de surf: " + v("dias"),
       "Teléfono: " + v("telefono"),
       "Email: " + v("email"),
       "Permiso galería: Sí",

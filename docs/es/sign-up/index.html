@@ -24,7 +24,7 @@
 <link rel="icon" href="../../img/logo/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="../../img/logo/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="../../img/logo/apple-touch-icon.png">
-<link rel="stylesheet" href="../../assets/estilos.css?v=665dc2ed">
+<link rel="stylesheet" href="../../assets/estilos.css?v=e25ecc05">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://rosazaba.com/#negocio", "name": "Zaba", "description": "Zaba — fotografía de surf y buceo. Portfolio, sesiones de fotos de surf y buceo, y copias impresas.", "url": "https://rosazaba.com/es/", "knowsLanguage": ["en", "es", "fr", "de"], "logo": "https://rosazaba.com/img/logo/logo.svg", "telephone": "+34619811240", "sameAs": ["https://www.instagram.com/rosazabafoto/"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Servicios", "item": "https://rosazaba.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Apúntate", "item": "https://rosazaba.com/es/sign-up/"}]}]}</script>
 </head>
 <body class="pagina-apuntate">
@@ -105,8 +105,13 @@
         <fieldset class="apuntate__bloque ancho-total">
         <legend><span class="apuntate__num">2</span>Tus clases de surf</legend>
         <label class="ancho-total"><span class="apuntate__etq">Escuela de surf o alojamiento <span class="req" aria-hidden="true">*</span></span><input name="escuela" required></label>
-        <label><span class="apuntate__etq">Llegada <span class="req" aria-hidden="true">*</span></span><input name="llegada" type="date" required></label>
-        <label><span class="apuntate__etq">Salida <span class="req" aria-hidden="true">*</span></span><input name="salida" type="date" required></label>
+        <div class="ancho-total apuntate__dias" data-campo data-dias data-ninguno="Aún no has elegido ningún día" data-elegidos="Tus días:">
+          <span class="apuntate__etq">¿Qué días surfeas? <span class="req" aria-hidden="true">*</span></span>
+          <small class="apuntate__nota">Toca todos los días que tienes clase, aunque no sean seguidos.</small>
+          <input name="dias" type="hidden" required>
+          <div class="calendario" data-calendario></div>
+          <p class="apuntate__dias-lista" data-dias-lista aria-live="polite"></p>
+        </div>
         </fieldset>
 
         <fieldset class="apuntate__bloque apuntate__interes ancho-total">
@@ -169,6 +174,6 @@
 </footer>
 
 
-<script src="../../assets/web.js?v=02760ea7" defer></script>
+<script src="../../assets/web.js?v=e9e56075" defer></script>
 </body>
 </html>

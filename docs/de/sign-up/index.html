@@ -24,7 +24,7 @@
 <link rel="icon" href="../../img/logo/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="../../img/logo/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="../../img/logo/apple-touch-icon.png">
-<link rel="stylesheet" href="../../assets/estilos.css?v=665dc2ed">
+<link rel="stylesheet" href="../../assets/estilos.css?v=e25ecc05">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://rosazaba.com/#negocio", "name": "Zaba", "description": "Zaba – Surf- und Tauchfotografie. Portfolio, Surf- und Unterwasser-Fotosessions und Prints.", "url": "https://rosazaba.com/de/", "knowsLanguage": ["en", "es", "fr", "de"], "logo": "https://rosazaba.com/img/logo/logo.svg", "telephone": "+34619811240", "sameAs": ["https://www.instagram.com/rosazabafoto/"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Meine Leistungen", "item": "https://rosazaba.com/de/"}, {"@type": "ListItem", "position": 2, "name": "Anmeldung", "item": "https://rosazaba.com/de/sign-up/"}]}]}</script>
 </head>
 <body class="pagina-apuntate">
@@ -105,8 +105,13 @@
         <fieldset class="apuntate__bloque ancho-total">
         <legend><span class="apuntate__num">2</span>Deine Surfkurse</legend>
         <label class="ancho-total"><span class="apuntate__etq">Surfschule oder Unterkunft <span class="req" aria-hidden="true">*</span></span><input name="escuela" required></label>
-        <label><span class="apuntate__etq">Anreise <span class="req" aria-hidden="true">*</span></span><input name="llegada" type="date" required></label>
-        <label><span class="apuntate__etq">Abreise <span class="req" aria-hidden="true">*</span></span><input name="salida" type="date" required></label>
+        <div class="ancho-total apuntate__dias" data-campo data-dias data-ninguno="Noch keine Tage gewählt" data-elegidos="Deine Tage:">
+          <span class="apuntate__etq">An welchen Tagen surfst du? <span class="req" aria-hidden="true">*</span></span>
+          <small class="apuntate__nota">Tippe alle Tage an, an denen du Kurs hast, auch wenn sie nicht aufeinander folgen.</small>
+          <input name="dias" type="hidden" required>
+          <div class="calendario" data-calendario></div>
+          <p class="apuntate__dias-lista" data-dias-lista aria-live="polite"></p>
+        </div>
         </fieldset>
 
         <fieldset class="apuntate__bloque apuntate__interes ancho-total">
@@ -169,6 +174,6 @@
 </footer>
 
 
-<script src="../../assets/web.js?v=02760ea7" defer></script>
+<script src="../../assets/web.js?v=e9e56075" defer></script>
 </body>
 </html>

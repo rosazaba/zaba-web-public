@@ -985,3 +985,21 @@ html:not(.js) .tienda-fotos__ver, .tienda-grupo.abierto .tienda-fotos__ver { dis
 .apuntate .formulario > .boton { margin-top: 8px; }
 .apuntate .formulario > p, .apuntate .formulario > .boton { margin-top: 14px; }
 .apuntate__reserva { background: #fff; }
+
+/* Apúntate: calendario de días de surf (se tocan los días; elegidos en --mar) */
+.apuntate__dias { display: grid; gap: 10px; }
+.apuntate__dias > .apuntate__etq { font: 500 .95rem/1.35 var(--sans); color: var(--tinta); }
+.apuntate__dias-lista { margin: 0; font-size: .95rem; color: var(--tinta); }
+.apuntate__dias.falta .apuntate__etq { color: #B4432B; }
+.apuntate__dias.falta .calendario { outline: 2px solid #B4432B; background: #FBEDE7; }
+.calendario { position: relative; padding: 14px; background: #fff; border: 1px solid var(--linea); border-radius: var(--radio); }
+.calendario__nav { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; pointer-events: none; }
+.calendario__flecha { pointer-events: auto; width: 36px; height: 36px; border: 0; background: none; font: 300 1.6rem/1 var(--sans); color: var(--mar); cursor: pointer; }
+.calendario__meses { display: grid; gap: 22px; }
+@media (min-width: 640px) { .calendario__meses { grid-template-columns: 1fr 1fr; gap: 30px; } }
+.calendario__titulo { margin: 6px 0 12px; text-align: center; font: 400 1rem/1.2 var(--sans); color: var(--tinta); }
+.calendario__dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.calendario__sem { text-align: center; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--tierra); padding-bottom: 4px; }
+.calendario__dia { aspect-ratio: 1; min-height: 38px; border: 1px solid transparent; border-radius: var(--radio); background: var(--arena-2); font: 400 .95rem/1 var(--sans); color: var(--tinta); cursor: pointer; padding: 0; }
+.calendario__dia--hoy { border-color: var(--mar); }
+.calendario__dia[aria-pressed="true"] { background: var(--mar); color: #fff; border-color: var(--mar); }
