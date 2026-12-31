@@ -1003,3 +1003,4 @@ html:not(.js) .tienda-fotos__ver, .tienda-grupo.abierto .tienda-fotos__ver { dis
 .calendario__dia { aspect-ratio: 1; min-height: 38px; border: 1px solid transparent; border-radius: var(--radio); background: var(--arena-2); font: 400 .95rem/1 var(--sans); color: var(--tinta); cursor: pointer; padding: 0; }
 .calendario__dia--hoy { border-color: var(--mar); }
 .calendario__dia[aria-pressed="true"] { background: var(--mar); color: #fff; border-color: var(--mar); }
+.apuntate__aviso-pago { display: block; margin-top: 6px; color: var(--mar); }

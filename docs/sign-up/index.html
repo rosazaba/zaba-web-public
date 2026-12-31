@@ -24,7 +24,7 @@
 <link rel="icon" href="../img/logo/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="../img/logo/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="../img/logo/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/estilos.css?v=e25ecc05">
+<link rel="stylesheet" href="../assets/estilos.css?v=91e8ddac">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://rosazaba.com/#negocio", "name": "Zaba", "description": "Zaba — surf and diving photography. Portfolio, surf and underwater photo sessions, and prints.", "url": "https://rosazaba.com/", "knowsLanguage": ["en", "es", "fr", "de"], "logo": "https://rosazaba.com/img/logo/logo.svg", "telephone": "+34619811240", "sameAs": ["https://www.instagram.com/rosazabafoto/"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "My services", "item": "https://rosazaba.com/"}, {"@type": "ListItem", "position": 2, "name": "Sign up", "item": "https://rosazaba.com/sign-up/"}]}]}</script>
 <script>(function(){try{if(document.referrer.indexOf(location.host)>-1)return;var l=(navigator.language||"").slice(0,2).toLowerCase();if(["es","fr","de"].indexOf(l)>-1)location.replace("../es/sign-up/".replace("/es/","/"+l+"/")+location.search)}catch(e){}})();</script></head>
 <body class="pagina-apuntate">
@@ -123,10 +123,10 @@
             <label class="casilla"><input type="radio" name="interes" value="Galería completa reserva (40 €)"> <span>Full gallery · <b>40 €</b> per person · min. 20 photos<br><em class="apuntate__ahorro">Save €10</em></span></label>
           </div>
           <p class="apuntate__grupo">Without booking: choose after seeing your photos</p>
-          <label class="casilla"><input type="radio" name="interes" value="Galería completa (50 €)"> <span>Full gallery · <b>50 €</b> per person · min. 20 photos</span></label>
-          <label class="casilla"><input type="radio" name="interes" value="Pack 15 fotos (35 €)"> <span>15-photo pack · <b>35 €</b> per person</span></label>
-          <label class="casilla"><input type="radio" name="interes" value="Pack 5 fotos (25 €)"> <span>5-photo pack · <b>25 €</b> per person</span></label>
-          <label class="casilla"><input type="radio" name="interes" value="1 foto (12 €)"> <span>1 photo · <b>12 €</b> per person</span></label>
+          <label class="casilla"><input type="radio" name="interes" value="Galería completa (50 €)" data-sin-efectivo> <span>Full gallery · <b>50 €</b> per person · min. 20 photos</span></label>
+          <label class="casilla"><input type="radio" name="interes" value="Pack 15 fotos (35 €)" data-sin-efectivo> <span>15-photo pack · <b>35 €</b> per person</span></label>
+          <label class="casilla"><input type="radio" name="interes" value="Pack 5 fotos (25 €)" data-sin-efectivo> <span>5-photo pack · <b>25 €</b> per person</span></label>
+          <label class="casilla"><input type="radio" name="interes" value="1 foto (12 €)" data-sin-efectivo> <span>1 photo · <b>12 €</b> per person</span></label>
           </div>
           <div data-solo="grupo" hidden>
           <p class="apuntate__grupo">As a group</p>
@@ -136,13 +136,13 @@
           <small class="apuntate__nota" data-grupo-grande hidden>For groups of 5 or more, I&#39;ll send you the price on WhatsApp.</small>
           <label data-companeros hidden>Who&#39;s coming with you? (names)<input type="text" name="companeros" autocomplete="off"></label>
           </div>
-          <label class="casilla"><input type="radio" name="interes" value="Se lo piensa"> <span>I&#39;m interested, but I&#39;ll think about it</span></label>
+          <label class="casilla"><input type="radio" name="interes" value="Se lo piensa" data-sin-efectivo> <span>I&#39;m interested, but I&#39;ll think about it</span></label>
         </fieldset>
         <fieldset class="apuntate__bloque ancho-total">
         <legend><span class="apuntate__num">4</span>Payment and permissions</legend>
         <label class="ancho-total">If you buy photos, how would you prefer to pay? (optional)<select name="pago">
           <option value="" selected>Choose…</option>
-<option value="Bizum">Bizum (Spanish bank)</option><option value="Transferencia">Instant bank transfer</option><option value="Efectivo">Cash</option>        </select><small class="apuntate__nota">This form is just so I know who&#39;s interested and can recognise you in the water. You don&#39;t pay anything now.</small></label>
+<option value="Bizum">Bizum (Spanish bank)</option><option value="Transferencia">Instant bank transfer</option><option value="Efectivo">Cash</option>        </select><small class="apuntate__nota">This form is just so I know who&#39;s interested and can recognise you in the water. You don&#39;t pay anything now.</small><small class="apuntate__nota apuntate__aviso-pago" data-aviso-efectivo hidden>You&#39;ll see your photos 24-48 hours after your last day and you may have left by then, so you can&#39;t pay in cash: choose Bizum or a bank transfer.</small></label>
 
         <fieldset class="apuntate__permisos ancho-total">
           <legend>Permissions</legend>
@@ -174,6 +174,6 @@
 </footer>
 
 
-<script src="../assets/web.js?v=e9e56075" defer></script>
+<script src="../assets/web.js?v=8ae7ac7e" defer></script>
 </body>
 </html>

@@ -596,6 +596,17 @@
     });
     dibujar(); guardar();
   }
+  // «Me lo pienso» o un pack sin reserva (data-sin-efectivo): pagan después de ver la galería, que llega 24-48 h después
+  // del último día, y puede que ya se hayan ido, así que no se puede pagar en efectivo
+  var pago = f.elements.pago, avisoPago = f.querySelector("[data-aviso-efectivo]");
+  var efectivo = pago && pago.querySelector('option[value="Efectivo"]');
+  function verPago() {
+    var despues = !!f.querySelector("input[name=interes][data-sin-efectivo]:checked");
+    if (efectivo) { efectivo.disabled = despues; efectivo.hidden = despues; if (despues && pago.value === "Efectivo") pago.value = ""; }
+    if (avisoPago) avisoPago.hidden = !despues;
+  }
+  [].forEach.call(f.querySelectorAll("input[name=interes]"), function (r) { r.addEventListener("change", verPago); });
+  verPago();
   function si(n) { return f.elements[n].checked ? "Sí" : "No"; }
   // Si falta algo obligatorio: se marca en rojo, se dice qué falta y se va al primero
   var aviso = f.querySelector("[data-falta-aviso]");

@@ -24,7 +24,7 @@
 <link rel="icon" href="../../img/logo/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="../../img/logo/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="../../img/logo/apple-touch-icon.png">
-<link rel="stylesheet" href="../../assets/estilos.css?v=e25ecc05">
+<link rel="stylesheet" href="../../assets/estilos.css?v=91e8ddac">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://rosazaba.com/#negocio", "name": "Zaba", "description": "Zaba — photographie de surf et de plongée. Portfolio, séances photo de surf et de plongée, et tirages.", "url": "https://rosazaba.com/fr/", "knowsLanguage": ["en", "es", "fr", "de"], "logo": "https://rosazaba.com/img/logo/logo.svg", "telephone": "+34619811240", "sameAs": ["https://www.instagram.com/rosazabafoto/"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Mes services", "item": "https://rosazaba.com/fr/"}, {"@type": "ListItem", "position": 2, "name": "Inscription", "item": "https://rosazaba.com/fr/sign-up/"}]}]}</script>
 </head>
 <body class="pagina-apuntate">
@@ -123,10 +123,10 @@
             <label class="casilla"><input type="radio" name="interes" value="Galería completa reserva (40 €)"> <span>Galerie complète · <b>40 €</b> par personne · min. 20 photos<br><em class="apuntate__ahorro">Tu économises 10 €</em></span></label>
           </div>
           <p class="apuntate__grupo">Sans réservation : tu choisis après avoir vu tes photos</p>
-          <label class="casilla"><input type="radio" name="interes" value="Galería completa (50 €)"> <span>Galerie complète · <b>50 €</b> par personne · min. 20 photos</span></label>
-          <label class="casilla"><input type="radio" name="interes" value="Pack 15 fotos (35 €)"> <span>Pack 15 photos · <b>35 €</b> par personne</span></label>
-          <label class="casilla"><input type="radio" name="interes" value="Pack 5 fotos (25 €)"> <span>Pack 5 photos · <b>25 €</b> par personne</span></label>
-          <label class="casilla"><input type="radio" name="interes" value="1 foto (12 €)"> <span>1 photo · <b>12 €</b> par personne</span></label>
+          <label class="casilla"><input type="radio" name="interes" value="Galería completa (50 €)" data-sin-efectivo> <span>Galerie complète · <b>50 €</b> par personne · min. 20 photos</span></label>
+          <label class="casilla"><input type="radio" name="interes" value="Pack 15 fotos (35 €)" data-sin-efectivo> <span>Pack 15 photos · <b>35 €</b> par personne</span></label>
+          <label class="casilla"><input type="radio" name="interes" value="Pack 5 fotos (25 €)" data-sin-efectivo> <span>Pack 5 photos · <b>25 €</b> par personne</span></label>
+          <label class="casilla"><input type="radio" name="interes" value="1 foto (12 €)" data-sin-efectivo> <span>1 photo · <b>12 €</b> par personne</span></label>
           </div>
           <div data-solo="grupo" hidden>
           <p class="apuntate__grupo">En groupe</p>
@@ -136,13 +136,13 @@
           <small class="apuntate__nota" data-grupo-grande hidden>Pour les groupes de 5 ou plus, je t&#39;envoie le prix sur WhatsApp.</small>
           <label data-companeros hidden>Avec qui viens-tu ? (prénoms)<input type="text" name="companeros" autocomplete="off"></label>
           </div>
-          <label class="casilla"><input type="radio" name="interes" value="Se lo piensa"> <span>Ça m&#39;intéresse, mais je vais y réfléchir</span></label>
+          <label class="casilla"><input type="radio" name="interes" value="Se lo piensa" data-sin-efectivo> <span>Ça m&#39;intéresse, mais je vais y réfléchir</span></label>
         </fieldset>
         <fieldset class="apuntate__bloque ancho-total">
         <legend><span class="apuntate__num">4</span>Paiement et autorisations</legend>
         <label class="ancho-total">Si tu achètes des photos, comment préfères-tu payer ? (facultatif)<select name="pago">
           <option value="" selected>Choisis…</option>
-<option value="Bizum">Bizum (banque espagnole)</option><option value="Transferencia">Virement instantané</option><option value="Efectivo">Espèces</option>        </select><small class="apuntate__nota">Ce formulaire sert juste à savoir qui est intéressé et à te reconnaître dans l&#39;eau. Tu ne paies rien maintenant.</small></label>
+<option value="Bizum">Bizum (banque espagnole)</option><option value="Transferencia">Virement instantané</option><option value="Efectivo">Espèces</option>        </select><small class="apuntate__nota">Ce formulaire sert juste à savoir qui est intéressé et à te reconnaître dans l&#39;eau. Tu ne paies rien maintenant.</small><small class="apuntate__nota apuntate__aviso-pago" data-aviso-efectivo hidden>Tu verras tes photos 24-48 heures après ton dernier jour et tu seras peut-être déjà parti·e, donc tu ne peux pas payer en espèces : choisis Bizum ou un virement.</small></label>
 
         <fieldset class="apuntate__permisos ancho-total">
           <legend>Autorisations</legend>
@@ -174,6 +174,6 @@
 </footer>
 
 
-<script src="../../assets/web.js?v=e9e56075" defer></script>
+<script src="../../assets/web.js?v=8ae7ac7e" defer></script>
 </body>
 </html>
