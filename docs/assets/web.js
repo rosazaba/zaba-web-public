@@ -514,10 +514,13 @@
   personas.addEventListener("change", verPersonas);
   verPersonas();
   if (elegido && [].some.call(idioma.options, function (o) { return o.value === elegido; })) idioma.value = elegido;
-  idioma.addEventListener("change", function () {
+  // Si el idioma elegido (también uno que el navegador recuerda al volver atrás) tiene su versión, la página pasa a ella
+  function irAlIdioma() {
     var c = CODIGO[idioma.value], destino = c && idioma.getAttribute("data-url-" + c);
     if (c && c !== document.documentElement.lang && destino) location.href = destino + "?idioma=" + encodeURIComponent(idioma.value) + (personas.value ? "&personas=" + personas.value : (tipo === "grupo" ? "&tipo=grupo" : ""));
-  });
+  }
+  idioma.addEventListener("change", irAlIdioma);
+  window.addEventListener("pageshow", irAlIdioma);
   // Prefijo del móvil → bandera al lado
   var PREFIJOS = {"34":"ES","44":"GB","353":"IE","61":"AU","64":"NZ","1":"US","49":"DE","43":"AT","33":"FR","39":"IT","351":"PT","55":"BR",
     "52":"MX","54":"AR","56":"CL","57":"CO","58":"VE","51":"PE","598":"UY","41":"CH","32":"BE","352":"LU","31":"NL","45":"DK","46":"SE",
@@ -637,7 +640,10 @@
     marcar(lista);
     if (lista.length) { var ir = lista[0].type === "hidden" ? lista[0].closest("[data-campo]") : lista[0]; ir.scrollIntoView({ behavior: "smooth", block: "center" }); if (ir === lista[0]) lista[0].focus({ preventScroll: true }); return; }
     var v = function (n) { return f.elements[n].value.trim(); };
-    var lineas = [f.dataset.saludo, "",
+    // Saludo y última línea en el idioma elegido en el formulario (no en el de la página); otros idiomas, en inglés
+    var ci = CODIGO[v("idioma")] || (v("idioma") ? "en" : document.documentElement.lang);
+    var saludo = f.getAttribute("data-saludo-" + ci) || f.dataset.saludo, lineaFoto = f.getAttribute("data-foto-" + ci) || f.dataset.foto;
+    var lineas = [saludo, "",
       "Escuela / lugar: " + v("escuela"),
       "Cliente: " + v("nombre"),
       "Idioma: " + v("idioma"),
@@ -653,7 +659,7 @@
     lineas.push("Interés: " + (interes ? interes.value : ""));
     if (parseInt(v("personas"), 10) > 1) lineas.push("Viene con: " + v("companeros"));
     lineas.push("Personas: " + v("personas"));
-    lineas.push("", f.dataset.foto);
+    lineas.push("", lineaFoto);
     // WhatsApp en otra pestaña; si el móvil la bloquea, en esta misma
     var enlace = "https://wa.me/" + f.dataset.whatsapp + "?text=" + encodeURIComponent(lineas.join("\n"));
     var ventana = null;
