@@ -1000,7 +1000,9 @@ html:not(.js) .tienda-fotos__ver, .tienda-grupo.abierto .tienda-fotos__ver { dis
 .apuntate__aviso-pago { display: block; margin-top: 6px; color: var(--mar); }
 /* Apúntate: precios arriba plegados y «¿Qué te interesa?» con el mismo aspecto: líneas finas, nombre y detalle a la izquierda, precio a la derecha */
 .precios-encuentra--apuntate { padding: 0 0 clamp(20px, 4vw, 36px); }
-.apuntate__bloque[hidden] { display: none; }
+.apuntate__opciones { display: grid; gap: 20px; }
+.apuntate__opciones[hidden], .apuntate__antes[hidden] { display: none; }
+.apuntate__antes { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 16px 0; border: 0; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); background: none; color: var(--mar); font: 400 1rem/1.4 var(--sans); text-align: left; cursor: pointer; }
 .opciones { display: grid; gap: 22px; }
 .opciones [hidden], .opciones[hidden] { display: none !important; }
 .formulario label.opcion { display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid var(--linea); }
@@ -1021,3 +1023,5 @@ html:not(.js) .tienda-fotos__ver, .tienda-grupo.abierto .tienda-fotos__ver { dis
   .precios-encuentra--apuntate .precio-tarjeta > * { grid-column: 1; justify-self: start; }
   .precios-encuentra--apuntate .precio-tarjeta__precio { grid-column: 2; grid-row: 1 / span 3; font-size: 1.9rem; }
 }
+.apuntate__interes.falta > legend .apuntate__etq { color: #B4432B; }
+.apuntate__interes.falta .opciones input { outline: 2px solid #B4432B; outline-offset: 2px; border-radius: 50%; }

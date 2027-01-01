@@ -24,7 +24,7 @@
 <link rel="icon" href="../../img/logo/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="../../img/logo/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="../../img/logo/apple-touch-icon.png">
-<link rel="stylesheet" href="../../assets/estilos.css?v=61ebc107">
+<link rel="stylesheet" href="../../assets/estilos.css?v=2faaf5a8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://rosazaba.com/#negocio", "name": "Zaba", "description": "Zaba — photographie de surf et de plongée. Portfolio, séances photo de surf et de plongée, et tirages.", "url": "https://rosazaba.com/fr/", "knowsLanguage": ["en", "es", "fr", "de"], "logo": "https://rosazaba.com/img/logo/logo.svg", "telephone": "+34619811240", "sameAs": ["https://www.instagram.com/rosazabafoto/"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Mes services", "item": "https://rosazaba.com/fr/"}, {"@type": "ListItem", "position": 2, "name": "Inscription", "item": "https://rosazaba.com/fr/sign-up/"}]}]}</script>
 </head>
 <body class="pagina-apuntate">
@@ -153,8 +153,10 @@
         </div>
         </fieldset>
 
-        <fieldset class="apuntate__bloque apuntate__interes ancho-total" data-interes hidden>
-          <legend><span class="apuntate__num">3</span><span>Qu&#39;est-ce qui t&#39;intéresse ?<small class="apuntate__opc">(facultatif, sans engagement)</small></span></legend>
+        <fieldset class="apuntate__bloque apuntate__interes ancho-total" data-campo>
+          <legend><span class="apuntate__num">3</span><span><span class="apuntate__etq">Qu&#39;est-ce qui t&#39;intéresse ? <span class="req" aria-hidden="true">*</span></span><small class="apuntate__opc">(sans engagement)</small></span></legend>
+          <button type="button" class="apuntate__antes" data-antes><span>Dis-moi d&#39;abord combien vous êtes et tu verras tes options</span><span aria-hidden="true">↑</span></button>
+          <div class="apuntate__opciones" data-opciones hidden>
           <small class="apuntate__nota">Je te prends en photo de toute façon et, quand elles sont prêtes, tu vois ta galerie et tu choisis celles que tu veux.</small>
           <div class="opciones" data-solo="individual">
             <div class="precios-grupo precios-grupo--anticipada">
@@ -203,7 +205,8 @@
             <small class="apuntate__nota" data-grupo-grande hidden>Pour les groupes de 5 ou plus, je t&#39;envoie le prix sur WhatsApp.</small>
             <label data-companeros hidden>Avec qui viens-tu ? (prénoms)<input type="text" name="companeros" autocomplete="off"></label>
           </div>
-          <div class="opciones opciones--pensarlo"><label class="casilla opcion"><input type="radio" name="interes" value="Se lo piensa" data-sin-efectivo> <span class="opcion__texto"><span class="precio-tarjeta__nombre">Ça m&#39;intéresse, mais je vais y réfléchir</span></span></label></div>
+          <div class="opciones opciones--pensarlo"><label class="casilla opcion"><input type="radio" name="interes" value="Se lo piensa" data-sin-efectivo required> <span class="opcion__texto"><span class="precio-tarjeta__nombre">Ça m&#39;intéresse, mais je vais y réfléchir</span></span></label></div>
+          </div>
         </fieldset>
         <fieldset class="apuntate__bloque ancho-total">
         <legend><span class="apuntate__num">4</span>Paiement et autorisations</legend>
@@ -241,6 +244,6 @@
 </footer>
 
 
-<script src="../../assets/web.js?v=f9c13c4c" defer></script>
+<script src="../../assets/web.js?v=17c9a492" defer></script>
 </body>
 </html>

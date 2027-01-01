@@ -492,16 +492,16 @@
   // Primera pregunta, el idioma: si tiene versión de la web, la página pasa a ese idioma (?idioma= lo deja elegido)
   var idioma = f.elements.idioma, CODIGO = {"Inglés": "en", "Español": "es", "Francés": "fr", "Alemán": "de"};
   var elegido = new URLSearchParams(location.search).get("idioma");
-  // ¿Cuántos sois?: sin contestar, «¿Qué te interesa?» no sale; 1 → individuales; 2 → Pack amigos; 3 o 4 → Pack grupo.
+  // ¿Cuántos sois?: sin contestar, no sale ningún precio; 1 → individuales; 2 → Pack amigos; 3 o 4 → Pack grupo.
   // ?personas= la deja elegida (al cambiar de idioma)
   var personas = f.elements.personas, param = new URLSearchParams(location.search);
   if (param.get("personas") && [].some.call(personas.options, function (o) { return o.value === param.get("personas"); })) personas.value = param.get("personas");
   function verPersonas() {
     var n = parseInt(personas.value, 10);
     var tipo = n ? (n > 1 ? "grupo" : "individual") : "";
-    f.querySelector("[data-interes]").hidden = !n;
-    // los números de los bloques siguen seguidos aunque uno no salga
-    [].filter.call(f.querySelectorAll(".apuntate__num"), function (x) { return !x.closest("[hidden]"); }).forEach(function (x, i) { x.textContent = i + 1; });
+    f.querySelector("[data-opciones]").hidden = !n;
+    f.querySelector("[data-antes]").hidden = !!n;
+    f.querySelector('input[name=interes][value="Se lo piensa"]').required = n < 5;   // obligatorio elegir una; con 5 o más no hay packs entre los que elegir
     [].forEach.call(f.querySelectorAll("[data-solo]"), function (b) { b.hidden = b.getAttribute("data-solo") !== tipo; });
     [].forEach.call(f.querySelectorAll("[data-para]"), function (r) {
       r.closest("label").hidden = !!n && r.getAttribute("data-para").split(" ").indexOf(String(n)) < 0;
@@ -522,6 +522,14 @@
     });
   }
   personas.addEventListener("change", verPersonas);
+  // Sin haber dicho cuántos son, el apartado de opciones sube a esa pregunta y la marca en rojo
+  f.querySelector("[data-antes]").addEventListener("click", function () {
+    var l = personas.closest("label");
+    l.classList.add("falta");
+    l.scrollIntoView({ behavior: "smooth", block: "center" });
+    personas.focus({ preventScroll: true });
+  });
+  personas.addEventListener("change", function () { if (personas.value) personas.closest("label").classList.remove("falta"); });
   verPersonas();
   if (elegido && [].some.call(idioma.options, function (o) { return o.value === elegido; })) idioma.value = elegido;
   // Si el idioma elegido (también uno que el navegador recuerda al volver atrás) tiene su versión, la página pasa a ella
@@ -637,14 +645,16 @@
   function si(n) { return f.elements[n].checked ? "Sí" : "No"; }
   // Si falta algo obligatorio: se marca en rojo, se dice qué falta y se va al primero
   var aviso = f.querySelector("[data-falta-aviso]");
+  function caja(campo) { return campo.closest(campo.type === "radio" ? "[data-campo]" : "label, [data-campo]"); }
   function etiqueta(campo) {
-    var l = campo.closest("label, [data-campo]");
+    var l = caja(campo);
     if (!l) return campo.name;
     var e = l.querySelector(".apuntate__etq");
     return (e ? e.textContent.replace("*", "") : l.firstChild.textContent).trim();
   }
   function vacio(campo) {
     if (campo.name === "telefono") return campo.value.replace(/\D/g, "").length < 8;   // el prefijo solo no vale
+    if (campo.type === "radio") return !f.querySelector("input[name=" + campo.name + "]:checked");
     return !campo.value.trim();
   }
   function faltan() {
@@ -652,7 +662,7 @@
   }
   function marcar(lista) {
     [].forEach.call(f.querySelectorAll(".falta"), function (l) { l.classList.remove("falta"); });
-    lista.forEach(function (c) { var l = c.closest("label, [data-campo]"); if (l) l.classList.add("falta"); });
+    lista.forEach(function (c) { var l = caja(c); if (l) l.classList.add("falta"); });
     aviso.hidden = !lista.length;
     aviso.textContent = lista.length ? f.dataset.falta + " " + lista.map(etiqueta).join(" · ") : "";
   }
@@ -662,7 +672,7 @@
     e.preventDefault();
     var lista = faltan();
     marcar(lista);
-    if (lista.length) { var ir = lista[0].type === "hidden" ? lista[0].closest("[data-campo]") : lista[0]; ir.scrollIntoView({ behavior: "smooth", block: "center" }); if (ir === lista[0]) lista[0].focus({ preventScroll: true }); return; }
+    if (lista.length) { var ir = (lista[0].type === "hidden" || lista[0].type === "radio") ? lista[0].closest("[data-campo]") : lista[0]; ir.scrollIntoView({ behavior: "smooth", block: "center" }); if (ir === lista[0]) lista[0].focus({ preventScroll: true }); return; }
     var v = function (n) { return f.elements[n].value.trim(); };
     // Saludo y última línea en el idioma elegido en el formulario (no en el de la página); otros idiomas, en inglés
     var ci = CODIGO[v("idioma")] || (v("idioma") ? "en" : document.documentElement.lang);
