@@ -1025,3 +1025,10 @@ html:not(.js) .tienda-fotos__ver, .tienda-grupo.abierto .tienda-fotos__ver { dis
 }
 .apuntate__interes.falta > legend .apuntate__etq { color: #B4432B; }
 .apuntate__interes.falta .opciones input { outline: 2px solid #B4432B; outline-offset: 2px; border-radius: 50%; }
+.packs--dos {   /* galería de grupo */
+  grid-template-columns: repeat(2, 1fr); max-width: 640px;
+}
+@media (min-width: 800px) {   /* En grupo: 2 precios con reserva y 3 después */
+  .precios-encuentra:not(.precios-encuentra--apuntate) .precios-encuentra__grupos--grupo { grid-template-columns: 2fr 3fr; }
+  .precios-encuentra:not(.precios-encuentra--apuntate) .precios-encuentra__grupos--grupo .precios-grupo + .precios-grupo .precios-encuentra__lista { grid-template-columns: repeat(3, 1fr); }
+}
