@@ -270,7 +270,7 @@
   }
 
   /* Encuentra tus fotos (página de sesión): el cliente toca las fotos que quiere, el pack se elige solo
-     (el más pequeño en el que caben; si caben todas, la galería completa) y lo pide por WhatsApp */
+     (el más pequeño en el que caben; si no caben en ninguno, la galería completa) y lo pide por WhatsApp */
   var montarSesion = function (sesion) {
     var botones = Array.prototype.slice.call(sesion.querySelectorAll("[data-elegir]"));
     var tamanos = JSON.parse(sesion.dataset.packs || "[1]");
@@ -282,7 +282,7 @@
       if (!n) return -1;
       var mejor = -1;
       tamanos.forEach(function (t, i) {
-        if (t > 0 && t >= n && t < total && (mejor < 0 || t < tamanos[mejor])) mejor = i;
+        if (t > 0 && t >= n && (mejor < 0 || t < tamanos[mejor])) mejor = i;
       });
       if (mejor < 0) mejor = tamanos.indexOf(0);
       if (mejor < 0) tamanos.forEach(function (t, i) { if (mejor < 0 || t > tamanos[mejor]) mejor = i; });
