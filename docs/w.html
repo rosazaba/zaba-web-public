@@ -43,7 +43,7 @@ pre{margin:0;max-width:36em;white-space:pre-wrap;overflow-wrap:anywhere;text-ali
   try { d = decodeURIComponent(location.hash.slice(1).replace(/\+/g, " ")).split("~"); } catch (e) {}
   var tel = (d[0] || "").replace(/\D/g, "");
   if (!/^\d{8,15}$/.test(tel)) { $("aviso").textContent = "Falta el teléfono en el enlace."; return; }
-  var texto = montar(d), bien = texto && texto.length === +d[3] && !/\{\w+\}/.test(texto);
+  var texto = montar(d), bien = texto && Array.from(texto).length === +d[3] && !/\{\w+\}/.test(texto);
   var q = "?phone=" + tel + (texto ? "&text=" + encodeURIComponent(texto) : "");
   $("abrir").href = "whatsapp://send" + q; $("abrir").hidden = false;
   $("verde").href = "https://api.whatsapp.com/send/" + q; $("otra").hidden = false;
