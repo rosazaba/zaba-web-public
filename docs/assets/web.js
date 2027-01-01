@@ -668,7 +668,7 @@
     var ci = CODIGO[v("idioma")] || (v("idioma") ? "en" : document.documentElement.lang);
     var saludo = f.getAttribute("data-saludo-" + ci) || f.dataset.saludo, lineaFoto = f.getAttribute("data-foto-" + ci) || f.dataset.foto;
     var lineas = [saludo, "",
-      "Escuela / lugar: " + v("escuela"),
+      "Escuela / lugar: " + f.dataset.escuela,
       "Cliente: " + v("nombre"),
       "Idioma: " + v("idioma"),
       "Días de surf: " + v("dias"),
