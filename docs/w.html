@@ -49,13 +49,19 @@ pre{margin:0;max-width:36em;white-space:pre-wrap;overflow-wrap:anywhere;text-ali
   $("verde").href = "https://api.whatsapp.com/send/" + q; $("otra").hidden = false;
   if (bien) {
     location.href = $("abrir").href;
-    // Se cierra sola. La primera vez en cada navegador espera más: puede estar preguntando si abre WhatsApp, y al cerrar se perdería.
+    var cerrar = function () { window.close(); $("aviso").textContent = "Ya puedes cerrar esta ventana."; };
+    // Móvil: pregunta siempre «¿Ir a WhatsApp?». Se cierra al volver de WhatsApp, nunca por tiempo, para que dé tiempo a pulsar.
+    if (/Android|iPhone|iPad/i.test(navigator.userAgent) || navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent)) {
+      var fuera = false;
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "hidden") fuera = true; else if (fuera) cerrar();
+      });
+      return;
+    }
+    // Ordenador: se cierra sola. La primera vez en cada navegador espera más: puede estar preguntando si abre WhatsApp, y al cerrar se perdería.
     var otraVez = false;
     try { otraVez = localStorage.getItem("zaba-w") === "1"; localStorage.setItem("zaba-w", "1"); } catch (e) {}
-    setTimeout(function () {
-      window.close();
-      $("aviso").textContent = "Ya puedes cerrar esta ventana.";
-    }, otraVez ? 2500 : 15000);
+    setTimeout(cerrar, otraVez ? 2500 : 15000);
     return;
   }
   $("aviso").textContent = texto
