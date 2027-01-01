@@ -49,13 +49,13 @@ pre{margin:0;max-width:36em;white-space:pre-wrap;overflow-wrap:anywhere;text-ali
   $("verde").href = "https://api.whatsapp.com/send/" + q; $("otra").hidden = false;
   if (bien) {
     location.href = $("abrir").href;
-    // Se cierra sola. La primera vez en cada navegador no: puede estar preguntando si abre WhatsApp, y al cerrar se perdería.
+    // Se cierra sola. La primera vez en cada navegador espera más: puede estar preguntando si abre WhatsApp, y al cerrar se perdería.
     var otraVez = false;
     try { otraVez = localStorage.getItem("zaba-w") === "1"; localStorage.setItem("zaba-w", "1"); } catch (e) {}
-    if (otraVez) setTimeout(function () {
+    setTimeout(function () {
       window.close();
       $("aviso").textContent = "Ya puedes cerrar esta ventana.";
-    }, 2500);
+    }, otraVez ? 2500 : 15000);
     return;
   }
   $("aviso").textContent = texto
