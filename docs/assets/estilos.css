@@ -1000,9 +1000,9 @@ html:not(.js) .tienda-fotos__ver, .tienda-grupo.abierto .tienda-fotos__ver { dis
 .apuntate__aviso-pago { display: block; margin-top: 6px; color: var(--mar); }
 /* Apúntate: precios arriba plegados y «¿Qué te interesa?» con el mismo aspecto: líneas finas, nombre y detalle a la izquierda, precio a la derecha */
 .precios-encuentra--apuntate { padding: 0 0 clamp(20px, 4vw, 36px); }
+.apuntate__bloque[hidden] { display: none; }
 .opciones { display: grid; gap: 22px; }
 .opciones [hidden], .opciones[hidden] { display: none !important; }
-.opciones__titulo { margin: 10px 0 -8px; font: 300 1.5rem/1.1 var(--serif); }
 .formulario label.opcion { display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid var(--linea); }
 .opciones .precios-grupo, .opciones--pensarlo { border-bottom: 1px solid var(--linea); }
 .formulario label.opcion input { margin: 0; }

@@ -492,16 +492,17 @@
   // Primera pregunta, el idioma: si tiene versión de la web, la página pasa a ese idioma (?idioma= lo deja elegido)
   var idioma = f.elements.idioma, CODIGO = {"Inglés": "en", "Español": "es", "Francés": "fr", "Alemán": "de"};
   var elegido = new URLSearchParams(location.search).get("idioma");
-  // ¿Cuántos sois?: sin contestar → individuales y de grupo; 1 → individuales; 2 → Pack amigos; 3 o 4 → Pack grupo.
-  // ?personas= la deja elegida (al cambiar de idioma); ?tipo=grupo la deja sin elegir y enseña solo los packs de grupo
+  // ¿Cuántos sois?: sin contestar, «¿Qué te interesa?» no sale; 1 → individuales; 2 → Pack amigos; 3 o 4 → Pack grupo.
+  // ?personas= la deja elegida (al cambiar de idioma)
   var personas = f.elements.personas, param = new URLSearchParams(location.search);
-  var tipoEnlace = param.get("tipo") === "grupo" ? "grupo" : "", tipo = tipoEnlace;
   if (param.get("personas") && [].some.call(personas.options, function (o) { return o.value === param.get("personas"); })) personas.value = param.get("personas");
   function verPersonas() {
     var n = parseInt(personas.value, 10);
-    tipo = n ? (n > 1 ? "grupo" : "individual") : tipoEnlace;
-    [].forEach.call(f.querySelectorAll("[data-solo]"), function (b) { b.hidden = !!tipo && b.getAttribute("data-solo") !== tipo; });
-    [].forEach.call(f.querySelectorAll("[data-los-dos]"), function (t) { t.hidden = !!tipo; });
+    var tipo = n ? (n > 1 ? "grupo" : "individual") : "";
+    f.querySelector("[data-interes]").hidden = !n;
+    // los números de los bloques siguen seguidos aunque uno no salga
+    [].filter.call(f.querySelectorAll(".apuntate__num"), function (x) { return !x.closest("[hidden]"); }).forEach(function (x, i) { x.textContent = i + 1; });
+    [].forEach.call(f.querySelectorAll("[data-solo]"), function (b) { b.hidden = b.getAttribute("data-solo") !== tipo; });
     [].forEach.call(f.querySelectorAll("[data-para]"), function (r) {
       r.closest("label").hidden = !!n && r.getAttribute("data-para").split(" ").indexOf(String(n)) < 0;
     });
@@ -526,7 +527,7 @@
   // Si el idioma elegido (también uno que el navegador recuerda al volver atrás) tiene su versión, la página pasa a ella
   function irAlIdioma() {
     var c = CODIGO[idioma.value], destino = c && idioma.getAttribute("data-url-" + c);
-    if (c && c !== document.documentElement.lang && destino) location.href = destino + "?idioma=" + encodeURIComponent(idioma.value) + (personas.value ? "&personas=" + personas.value : (tipo === "grupo" ? "&tipo=grupo" : ""));
+    if (c && c !== document.documentElement.lang && destino) location.href = destino + "?idioma=" + encodeURIComponent(idioma.value) + (personas.value ? "&personas=" + personas.value : "");
   }
   idioma.addEventListener("change", irAlIdioma);
   window.addEventListener("pageshow", irAlIdioma);
