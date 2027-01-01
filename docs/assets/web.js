@@ -492,24 +492,33 @@
   // Primera pregunta, el idioma: si tiene versión de la web, la página pasa a ese idioma (?idioma= lo deja elegido)
   var idioma = f.elements.idioma, CODIGO = {"Inglés": "en", "Español": "es", "Francés": "fr", "Alemán": "de"};
   var elegido = new URLSearchParams(location.search).get("idioma");
-  // ¿Cuántos sois?: 1 → opciones individuales; 2 → Pack amigos; 3 o más → Pack grupo. ?personas= la deja elegida
-  // (al cambiar de idioma); ?tipo=grupo (botón de grupos en Encuentra) la deja sin elegir y enseña los packs de grupo
+  // ¿Cuántos sois?: sin contestar → individuales y de grupo; 1 → individuales; 2 → Pack amigos; 3 o 4 → Pack grupo.
+  // ?personas= la deja elegida (al cambiar de idioma); ?tipo=grupo la deja sin elegir y enseña solo los packs de grupo
   var personas = f.elements.personas, param = new URLSearchParams(location.search);
-  var tipo = param.get("tipo") === "grupo" ? "grupo" : "individual";
+  var tipoEnlace = param.get("tipo") === "grupo" ? "grupo" : "", tipo = tipoEnlace;
   if (param.get("personas") && [].some.call(personas.options, function (o) { return o.value === param.get("personas"); })) personas.value = param.get("personas");
   function verPersonas() {
     var n = parseInt(personas.value, 10);
-    if (n) tipo = n > 1 ? "grupo" : "individual";
-    [].forEach.call(f.querySelectorAll("[data-solo]"), function (b) { b.hidden = b.getAttribute("data-solo") !== tipo; });
+    tipo = n ? (n > 1 ? "grupo" : "individual") : tipoEnlace;
+    [].forEach.call(f.querySelectorAll("[data-solo]"), function (b) { b.hidden = !!tipo && b.getAttribute("data-solo") !== tipo; });
+    [].forEach.call(f.querySelectorAll("[data-los-dos]"), function (t) { t.hidden = !!tipo; });
     [].forEach.call(f.querySelectorAll("[data-para]"), function (r) {
-      var para = r.getAttribute("data-para"), ok = !n || (para === "2" ? n === 2 : n >= 3 && n <= 4);
-      r.closest("label").hidden = !ok;
-      if (!ok && r.checked) r.checked = false;
+      r.closest("label").hidden = !!n && r.getAttribute("data-para").split(" ").indexOf(String(n)) < 0;
     });
+    // total del grupo según cuántos son (el primero si no lo han dicho)
+    [].forEach.call(f.querySelectorAll(".precio-tarjeta__detalle"), function (d) {
+      var t = d.querySelectorAll("[data-total]"), hay = d.querySelector('[data-total="' + n + '"]') || t[0];
+      [].forEach.call(t, function (x) { x.hidden = x !== hay; });
+    });
+    [].forEach.call(f.querySelectorAll("[data-packs-grupo]"), function (b) { b.hidden = n >= 5; });
     var gg = f.querySelector("[data-grupo-grande]");
     if (gg) gg.hidden = !(n >= 5);
     var cmp = f.querySelector("[data-companeros]");
     if (cmp) cmp.hidden = !(n > 1);
+    // una opción que ya no se ve no se queda elegida
+    [].forEach.call(f.querySelectorAll("input[name=interes]:checked"), function (r) {
+      if (r.closest("[hidden]")) { r.checked = false; r.dispatchEvent(new Event("change", { bubbles: true })); }
+    });
   }
   personas.addEventListener("change", verPersonas);
   verPersonas();
@@ -572,6 +581,7 @@
         b.setAttribute("data-dia", k); b.setAttribute("aria-pressed", elegidos[k] ? "true" : "false");
         b.setAttribute("aria-label", d.toLocaleDateString(lang, { weekday: "long", day: "numeric", month: "long" }));
         if (k === clave(hoy)) b.classList.add("calendario__dia--hoy");
+        if (k < clave(hoy)) b.disabled = true;   // un día que ya ha pasado no se puede elegir
         g.appendChild(b);
       }
       m.appendChild(g); return m;
@@ -582,6 +592,7 @@
       [["‹", -1], ["›", 1]].forEach(function (x) {
         var b = document.createElement("button"); b.type = "button"; b.className = "calendario__flecha"; b.textContent = x[0];
         b.setAttribute("aria-label", x[1] < 0 ? "−1" : "+1"); b.setAttribute("data-mover", x[1]); nav.appendChild(b);
+        if (x[1] < 0) b.disabled = mesVisto <= new Date(hoy.getFullYear(), hoy.getMonth(), 1);   // ni volver a meses pasados
       });
       rejilla.appendChild(nav);
       var meses = document.createElement("div"); meses.className = "calendario__meses";
@@ -589,8 +600,20 @@
       meses.appendChild(mes(new Date(mesVisto.getFullYear(), mesVisto.getMonth() + 1, 1)));
       rejilla.appendChild(meses);
     }
+    // Página abierta desde otro día: se quitan los días que ya han pasado y se vuelve a dibujar
+    function alDia() {
+      if (clave(new Date()) === clave(hoy)) return;
+      hoy = new Date();
+      Object.keys(elegidos).forEach(function (k) { if (k < clave(hoy)) delete elegidos[k]; });
+      var mesHoy = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+      if (mesVisto < mesHoy) mesVisto = mesHoy;
+      dibujar(); guardar();
+    }
+    document.addEventListener("visibilitychange", alDia);
+    window.addEventListener("pageshow", alDia);
+    f.addEventListener("submit", alDia);   // antes de comprobar lo que falta
     rejilla.addEventListener("click", function (e) {
-      var b = e.target.closest("button"); if (!b) return;
+      var b = e.target.closest("button"); if (!b || b.disabled) return;
       if (b.hasAttribute("data-mover")) { mesVisto = new Date(mesVisto.getFullYear(), mesVisto.getMonth() + parseInt(b.getAttribute("data-mover"), 10), 1); dibujar(); return; }
       var k = b.getAttribute("data-dia");
       if (elegidos[k]) delete elegidos[k]; else elegidos[k] = true;

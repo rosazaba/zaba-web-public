@@ -907,12 +907,6 @@ html:not(.js) .tienda-fotos__ver, .tienda-grupo.abierto .tienda-fotos__ver { dis
 .legal__datos dd { margin: 0; }
 .apuntate__legal { font-size: .78rem; }
 .apuntate__menor { display: grid; gap: 12px; }
-.apuntate__grupo { margin: 14px 0 2px; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--mar, #2F6B66); }
-.apuntate__interes .casilla b { font-weight: 500; }
-.apuntate__reserva { margin: 10px 0 6px; padding: 4px 16px 14px; border: 1.5px solid var(--mar, #2F6B66); border-radius: var(--radio, 4px); background: var(--arena, #F6F1E8); }
-.apuntate__reserva .casilla { font-size: 1.05rem; }
-.apuntate__mejor { display: inline-block; white-space: nowrap; margin: 4px 0 0 0; padding: 2px 8px; border-radius: 99px; background: var(--mar, #2F6B66); color: #fff; letter-spacing: .06em; font-size: .68rem; }
-.apuntate__ahorro { font-style: normal; font-weight: 500; color: var(--mar, #2F6B66); }
 .formulario label.falta { color: #B4432B; }
 .formulario label.falta input, .formulario label.falta select { border-color: #B4432B; border-bottom-width: 2px; background: #FBEDE7; }
 .apuntate__falta { margin: 0; padding: 10px 14px; border-left: 3px solid #B4432B; background: #FBEDE7; color: #8E3320; font-size: .92rem; }
@@ -969,8 +963,6 @@ html:not(.js) .tienda-fotos__ver, .tienda-grupo.abierto .tienda-fotos__ver { dis
 .apuntate__etq { display: block; }
 .apuntate__opc { display: block; margin-top: 2px; font-size: .85rem; color: var(--tierra); }
 .apuntate__interes { grid-template-columns: 1fr !important; }
-.apuntate__interes [data-solo] { display: grid; gap: 12px; }
-.apuntate__interes [data-solo][hidden] { display: none; }
 .apuntate .formulario--fresco label.falta input:not([type=checkbox]):not([type=radio]), .apuntate .formulario--fresco label.falta select { border-color: #B4432B; border-width: 2px; background: #FBEDE7; }
 .apuntate .formulario label.falta .apuntate__etq { color: #B4432B; }
 /* Apúntate: sin tarjeta, bloques separados por una línea fina */
@@ -1001,6 +993,31 @@ html:not(.js) .tienda-fotos__ver, .tienda-grupo.abierto .tienda-fotos__ver { dis
 .calendario__dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
 .calendario__sem { text-align: center; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--tierra); padding-bottom: 4px; }
 .calendario__dia { aspect-ratio: 1; min-height: 38px; border: 1px solid transparent; border-radius: var(--radio); background: var(--arena-2); font: 400 .95rem/1 var(--sans); color: var(--tinta); cursor: pointer; padding: 0; }
+.calendario__dia:disabled { background: none; color: var(--gris); opacity: .45; text-decoration: line-through; cursor: default; }
+.calendario__flecha:disabled { visibility: hidden; }
 .calendario__dia--hoy { border-color: var(--mar); }
 .calendario__dia[aria-pressed="true"] { background: var(--mar); color: #fff; border-color: var(--mar); }
 .apuntate__aviso-pago { display: block; margin-top: 6px; color: var(--mar); }
+/* Apúntate: precios arriba plegados y «¿Qué te interesa?» con el mismo aspecto: líneas finas, nombre y detalle a la izquierda, precio a la derecha */
+.precios-encuentra--apuntate { padding: 0 0 clamp(20px, 4vw, 36px); }
+.opciones { display: grid; gap: 22px; }
+.opciones [hidden], .opciones[hidden] { display: none !important; }
+.opciones__titulo { margin: 10px 0 -8px; font: 300 1.5rem/1.1 var(--serif); }
+.formulario label.opcion { display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid var(--linea); }
+.opciones .precios-grupo, .opciones--pensarlo { border-bottom: 1px solid var(--linea); }
+.formulario label.opcion input { margin: 0; }
+.opcion__texto { display: grid; gap: 4px; justify-items: start; }
+.opcion .precio-tarjeta__precio { grid-column: 3; grid-row: 1; font-size: 1.9rem; white-space: nowrap; }
+.opcion--mejor .precio-tarjeta__precio { color: var(--mar); }
+.opcion:has(input:checked) .precio-tarjeta__nombre { font-weight: 500; }
+.opciones .precios-grupo .precios-grupo__titulo { margin-bottom: 10px; padding-left: 0; }
+/* la columna del formulario es estrecha: los precios de arriba van en líneas también en ordenador */
+@media (min-width: 800px) {
+  .precios-encuentra--apuntate .precios-encuentra__grupos { grid-template-columns: 1fr; gap: 22px; }
+  .precios-encuentra--apuntate .precios-grupo .precios-encuentra__lista.precios-encuentra__lista.precios-encuentra__lista { grid-template-columns: 1fr; height: auto; padding-left: 0; border-left: 0; }
+  .precios-encuentra--apuntate .precios-grupo .precios-grupo__titulo.precios-grupo__titulo { padding-left: 0; }
+  .precios-encuentra--apuntate .precio-tarjeta { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; align-items: center; height: auto; padding: 14px 0 !important; border-left: 0 !important; }
+  .precios-encuentra--apuntate .precio-tarjeta + .precio-tarjeta { border-top: 1px solid var(--linea) !important; }
+  .precios-encuentra--apuntate .precio-tarjeta > * { grid-column: 1; justify-self: start; }
+  .precios-encuentra--apuntate .precio-tarjeta__precio { grid-column: 2; grid-row: 1 / span 3; font-size: 1.9rem; }
+}
