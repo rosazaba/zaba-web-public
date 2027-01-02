@@ -514,8 +514,12 @@
     [].forEach.call(f.querySelectorAll("[data-packs-grupo]"), function (b) { b.hidden = n >= 5; });
     var gg = f.querySelector("[data-grupo-grande]");
     if (gg) gg.hidden = !(n >= 5);
-    var cmp = f.querySelector("[data-companeros]");
-    if (cmp) cmp.hidden = !(n > 1);
+    // un solo campo para el nombre: con 2 o más pide los de todo el grupo
+    var nom = f.elements.nombre;
+    f.querySelector("[data-nombre-uno]").hidden = n > 1;
+    f.querySelector("[data-nombre-grupo]").hidden = !(n > 1);
+    nom.placeholder = n > 1 ? nom.dataset.ejemplo : "";
+    nom.setAttribute("autocomplete", n > 1 ? "off" : "name");
     // una opción que ya no se ve no se queda elegida
     [].forEach.call(f.querySelectorAll("input[name=interes]:checked"), function (r) {
       if (r.closest("[hidden]")) { r.checked = false; r.dispatchEvent(new Event("change", { bubbles: true })); }
@@ -650,7 +654,8 @@
     var l = caja(campo);
     if (!l) return campo.name;
     var e = l.querySelector(".apuntate__etq");
-    return (e ? e.textContent.replace("*", "") : l.firstChild.textContent).trim();
+    if (!e) return l.firstChild.textContent.trim();
+    return [].filter.call(e.childNodes, function (x) { return !x.hidden; }).map(function (x) { return x.textContent; }).join("").replace("*", "").trim();
   }
   function vacio(campo) {
     if (campo.name === "telefono") return campo.value.replace(/\D/g, "").length < 8;   // el prefijo solo no vale
@@ -677,9 +682,10 @@
     // Saludo y última línea en el idioma elegido en el formulario (no en el de la página); otros idiomas, en inglés
     var ci = CODIGO[v("idioma")] || (v("idioma") ? "en" : document.documentElement.lang);
     var saludo = f.getAttribute("data-saludo-" + ci) || f.dataset.saludo, lineaFoto = f.getAttribute("data-foto-" + ci) || f.dataset.foto;
+    var grupo = parseInt(v("personas"), 10) > 1;
     var lineas = [saludo, "",
       "Escuela / lugar: " + f.dataset.escuela,
-      "Cliente: " + v("nombre"),
+      "Cliente: " + (grupo ? v("nombre").split(/\s*[,;\/+&\n]\s*|\s+(?:y|e|and|et|und)\s+/i)[0] : v("nombre")),   // en grupo, el primero (quien rellena)
       "Idioma: " + v("idioma"),
       "Días de surf: " + v("dias"),
       "Teléfono: " + v("telefono"),
@@ -691,7 +697,7 @@
     lineas.push("Pago preferido: " + v("pago"));
     var interes = f.querySelector("input[name=interes]:checked");
     lineas.push("Interés: " + (interes ? interes.value : ""));
-    if (parseInt(v("personas"), 10) > 1) lineas.push("Viene con: " + v("companeros"));
+    if (grupo) lineas.push("Participantes: " + v("nombre"));
     lineas.push("Personas: " + v("personas"));
     lineas.push("", lineaFoto);
     // WhatsApp en otra pestaña; si el móvil la bloquea, en esta misma
